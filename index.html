@@ -1,0 +1,4853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="theme-color" content="#ffffff" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>vXm Booyah — Free Fire Esports &amp; Social Hub</title>
+<style>
+/* =====================================================================
+1. LIGHT INSTAGRAM-INSPIRED DESIGN TOKENS & EXPLICIT BASE STYLES
+===================================================================== */
+:root {
+  color-scheme: light;
+  --bg-canvas: #fafafa;
+  --bg-app: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f5f5f5;
+  --bg-hover: #f2f2f2;
+  --text-primary: #262626;
+  --text-secondary: #737373;
+  --text-muted: #8e8e8e;
+  --border-light: #efefef;
+  --border-strong: #dbdbdb;
+  --accent-blue: #0095f6;
+  --accent-blue-hover: #1877f2;
+  --accent-purple: #833ab4;
+  --accent-gold: #d97706;
+  --danger-red: #ed4956;
+  --danger-bg: #fff0f1;
+  --danger-border: #ffc7cc;
+  --success-green: #168b55;
+  --success-bg: #eaf8f0;
+  --success-border: #b9e6cc;
+  --ig-grad: linear-gradient(45deg, #feda75 0%, #fa7e1e 25%, #d62976 55%, #962fbf 78%, #4f5bd5 100%);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-modal: 0 8px 32px rgba(0, 0, 0, 0.18);
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100dvh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+button, input, textarea, select {
+  font-family: inherit;
+  color: inherit;
+  outline: none;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease;
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+.hidden-view {
+  display: none !important;
+}
+
+/* =====================================================================
+2. MOBILE-FIRST SHELL & LOGIN SCREEN (#loginScreen)
+===================================================================== */
+.viewport-shell {
+  width: 100%;
+  max-width: 630px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+#loginScreen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  width: 100%;
+  padding: 24px 16px 36px;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 390px;
+  background-color: var(--bg-app);
+  border: 1px solid var(--border-strong);
+  border-radius: 2px;
+  padding: 32px 30px 24px;
+}
+
+.brand-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.brand-mark {
+  width: 54px;
+  height: 54px;
+  border-radius: 15px;
+  background: var(--ig-grad);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.instagram-wordmark {
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -1.5px;
+  color: #262626;
+  line-height: 1.1;
+  margin: 4px 0 4px;
+}
+
+.login-tagline {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 4px;
+}
+
+.brand-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.demo-notice {
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-strong);
+  padding: 7px 9px;
+  border-radius: 5px;
+}
+
+.auth-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bg-app);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 3px;
+  margin-bottom: 14px;
+}
+
+.auth-mode-btn {
+  padding: 7px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.auth-mode-btn.active {
+  background: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.field-input {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-size: 13.5px;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.field-input::placeholder {
+  color: var(--text-muted);
+}
+
+.field-input:focus {
+  background-color: var(--bg-app);
+  border-color: #a8a8a8;
+}
+
+.field-input.input-error {
+  border-color: var(--danger-red);
+  background-color: var(--danger-bg);
+}
+
+.password-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.password-box .field-input {
+  padding-right: 62px;
+}
+
+.password-toggle-btn {
+  position: absolute;
+  right: 6px;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+}
+
+.password-toggle-btn:hover {
+  background-color: var(--bg-hover);
+}
+
+.error-alert {
+  background-color: var(--danger-bg);
+  color: #c62838;
+  border: 1px solid var(--danger-border);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.btn-primary {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--accent-blue);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.btn-primary:hover {
+  background-color: var(--accent-blue-hover);
+}
+
+.btn-secondary-outline {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-app);
+  color: var(--accent-blue);
+  border: 1px solid var(--border-strong);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.btn-secondary-outline:hover {
+  background-color: var(--bg-canvas);
+}
+
+.divider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 12px;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.divider-row::before,
+.divider-row::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background-color: var(--border-strong);
+}
+
+.quick-login-card {
+  margin-top: 14px;
+  background-color: var(--bg-app);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+.quick-login-title {
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cred-line {
+  font-size: 11.5px;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  line-height: 1.45;
+}
+
+.cred-line code {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  padding: 1px 5px;
+  color: var(--text-primary);
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.demo-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.demo-pill {
+  padding: 5px 10px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-canvas);
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.demo-pill:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+/* =====================================================================
+3. MAIN APP SHELL (#appShell), TOP BAR & BOTTOM NAV
+===================================================================== */
+#appShell {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  width: 100%;
+  min-height: 100dvh;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+}
+
+.top-header {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  height: 58px;
+  padding: 0 14px;
+  background-color: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.top-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: #262626;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-md);
+  background-color: transparent;
+  color: #262626;
+}
+
+.icon-btn:hover {
+  background-color: var(--bg-subtle);
+}
+
+.tab-content-area {
+  flex: 1;
+  width: 100%;
+  max-width: 630px;
+  margin: 0 auto;
+  padding-bottom: calc(68px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 630px;
+  height: 54px;
+  padding-bottom: env(safe-area-inset-bottom);
+  background-color: rgba(255, 255, 255, 0.98);
+  border-top: 1px solid var(--border-strong);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  z-index: 30;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #262626;
+  font-size: 0;
+  gap: 0;
+  position: relative;
+}
+
+.nav-item svg {
+  width: 24px;
+  height: 24px;
+  stroke-width: 1.8;
+}
+
+.nav-item.active svg {
+  stroke-width: 2.5;
+}
+
+.nav-dot {
+  position: absolute;
+  top: 9px;
+  right: 28%;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--danger-red);
+}
+
+/* =====================================================================
+4. AVATARS, STORIES, LIVE NOW BAR & FEED CARDS (HOME TAB)
+===================================================================== */
+.avatar {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-weight: 800;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.avatar-photo {
+  overflow: hidden;
+  background: #eeeeee !important;
+}
+
+.avatar-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.stories-strip {
+  display: flex;
+  gap: 12px;
+  padding: 12px 12px 10px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border-light);
+  background-color: var(--bg-app);
+  scrollbar-width: none;
+}
+
+.stories-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.story-cell {
+  width: 68px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.story-ring {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  padding: 2.5px;
+  background: var(--ig-grad);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.story-ring.seen {
+  background: #c7c7c7;
+}
+
+.story-ring.add-ring {
+  background: var(--bg-app);
+  border: 1px solid var(--border-strong);
+  padding: 0;
+  color: var(--text-primary);
+}
+
+.story-ring-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--bg-app);
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.story-label {
+  width: 68px;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Live Now Bar (from FFGram integrated into light Instagram feed) */
+.live-now-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--bg-app);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.live-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--danger-red);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 3px 7px;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+}
+
+.feed-card {
+  background-color: var(--bg-app);
+  border-bottom: 1px solid var(--border-light);
+  padding-bottom: 12px;
+  margin-bottom: 6px;
+  overflow: hidden;
+}
+
+.feed-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: var(--bg-app);
+}
+
+.feed-author-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.feed-author-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.feed-author-sub {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.guild-tag-inline {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--accent-gold);
+}
+
+.media-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(135deg, #feda75 0%, #d62976 55%, #4f5bd5 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 16px;
+  overflow: hidden;
+  user-select: none;
+}
+
+.media-stage.live-video-stage {
+  background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 55%, #fcb045 100%);
+}
+
+.media-stage.has-photo {
+  padding: 0;
+  background: #fafafa;
+  aspect-ratio: auto;
+}
+
+.media-photo-overlay {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.post-photo {
+  width: 100%;
+  max-height: 540px;
+  object-fit: cover;
+  display: block;
+  background: #fafafa;
+}
+
+.media-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  z-index: 2;
+}
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-full);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  background: rgba(0, 0, 0, 0.62);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.badge-live {
+  background: var(--danger-red);
+  border-color: #ff8a93;
+}
+
+.media-center-box {
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  backdrop-filter: blur(4px);
+}
+
+.media-headline {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+
+.media-caption-hint {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.heart-burst {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.2s ease, transform 0.25s ease;
+  z-index: 5;
+}
+
+.heart-burst.pop {
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+.feed-actions-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px 4px;
+}
+
+.feed-actions-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.action-icon-btn {
+  color: var(--text-primary);
+  padding: 2px;
+}
+
+.action-icon-btn.liked {
+  color: var(--danger-red);
+}
+
+.action-icon-btn.saved {
+  color: var(--accent-blue);
+}
+
+.slot-chip-btn {
+  padding: 6px 12px;
+  border-radius: var(--radius-md);
+  background-color: var(--accent-blue);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.slot-chip-btn:hover {
+  background-color: var(--accent-blue-hover);
+}
+
+.feed-meta {
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+.feed-likes-count {
+  font-weight: 700;
+  margin-bottom: 3px;
+}
+
+.feed-caption-text {
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.feed-comments-link {
+  font-size: 12px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+/* =====================================================================
+5. SEARCH / EXPLORE TAB
+===================================================================== */
+.search-header-box {
+  padding: 12px 14px 8px;
+  border-bottom: 1px solid var(--border-light);
+  background-color: var(--bg-app);
+}
+
+.search-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 34px 0 36px;
+  border-radius: 9px;
+  background-color: var(--bg-subtle);
+  border: 0;
+  font-size: 13.5px;
+  color: var(--text-primary);
+}
+
+.search-clear-btn {
+  position: absolute;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #c7c7c7;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.filter-pills-row {
+  display: flex;
+  gap: 7px;
+  padding: 10px 0 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.filter-pills-row::-webkit-scrollbar {
+  display: none;
+}
+
+.filter-pill {
+  padding: 6px 13px;
+  border-radius: 7px;
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.filter-pill.active {
+  background-color: var(--text-primary);
+  color: #ffffff;
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  padding-top: 2px;
+}
+
+.explore-tile {
+  aspect-ratio: 1 / 1;
+  background: linear-gradient(135deg, #feda75 0%, #d62976 60%, #4f5bd5 100%);
+  color: #ffffff;
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+  overflow: hidden;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.account-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.account-row-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+  cursor: pointer;
+}
+
+.follow-pill-btn {
+  padding: 6px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--accent-blue);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.follow-pill-btn.following {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+/* =====================================================================
+6. SHORTS / REELS TAB
+===================================================================== */
+.shorts-scroller {
+  height: calc(100dvh - 112px);
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  background-color: #111111;
+}
+
+.short-slide {
+  height: 100%;
+  min-height: 500px;
+  width: 100%;
+  scroll-snap-align: start;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 18px 16px 24px;
+  color: #ffffff;
+  background: linear-gradient(160deg, #18181b 0%, #3f3f46 48%, #18181b 100%);
+}
+
+.short-slide.alt-clip {
+  background: linear-gradient(160deg, #1e1b4b 0%, #701a75 50%, #111827 100%);
+}
+
+.short-right-rail {
+  position: absolute;
+  right: 12px;
+  bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  z-index: 4;
+}
+
+.short-rail-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.short-bottom-meta {
+  max-width: 82%;
+  z-index: 3;
+}
+
+/* =====================================================================
+7. CHAT / DM TAB
+===================================================================== */
+.inbox-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 5px;
+}
+
+.inbox-heading div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.inbox-heading strong {
+  font-size: 16px;
+}
+
+.inbox-heading span {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.dm-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 7px 14px 10px;
+  padding: 0 10px;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+}
+
+.dm-search-wrap .search-input {
+  background: transparent;
+  padding-left: 0;
+}
+
+.notes-strip {
+  display: flex;
+  gap: 14px;
+  padding: 8px 14px 12px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border-light);
+  scrollbar-width: none;
+}
+
+.notes-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.note-cell {
+  width: 74px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+
+.note-bubble {
+  background-color: var(--bg-subtle);
+  border-radius: 12px;
+  padding: 4px 7px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  max-width: 74px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.inbox-tabs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.inbox-sub-toggle {
+  display: flex;
+  gap: 14px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.inbox-sub-btn {
+  color: var(--text-muted);
+  padding-bottom: 2px;
+}
+
+.inbox-sub-btn.active {
+  color: var(--accent-blue);
+  border-bottom: 2px solid var(--accent-blue);
+}
+
+.dm-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 14px;
+  cursor: pointer;
+}
+
+.dm-row:hover {
+  background-color: var(--bg-canvas);
+}
+
+.unread-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-blue);
+  flex-shrink: 0;
+}
+
+.thread-view {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 112px);
+  min-height: 420px;
+  background: var(--bg-app);
+}
+
+.thread-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 58px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border-light);
+  background-color: var(--bg-app);
+}
+
+.thread-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background-color: var(--bg-app);
+}
+
+.msg-bubble {
+  max-width: 78%;
+  padding: 10px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  line-height: 1.38;
+  word-break: break-word;
+}
+
+.msg-bubble.incoming {
+  align-self: flex-start;
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.msg-bubble.outgoing {
+  align-self: flex-end;
+  background-color: #3797f0;
+  color: #ffffff;
+}
+
+.thread-composer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  margin: 8px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 24px;
+  background-color: var(--bg-app);
+}
+
+.thread-composer .field-input {
+  border: 0;
+  background: var(--bg-app);
+  min-height: 36px;
+}
+
+/* =====================================================================
+8. PROFILE TAB, FREE FIRE PLAYER CARD, GUILD (UP TO 20) & TOURNAMENTS
+===================================================================== */
+.profile-screen-top {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 14px;
+  background: var(--bg-app);
+}
+
+.profile-screen-top strong {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.profile-screen-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.profile-header-box {
+  padding: 12px 14px 14px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.profile-top-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 10px;
+}
+
+.profile-stats-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  text-align: center;
+}
+
+.stat-num {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.stat-lbl {
+  font-size: 12px;
+  color: var(--text-primary);
+}
+
+.profile-btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 40px;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.profile-action-btn {
+  height: 32px;
+  border: 1px solid var(--border-strong);
+  border-radius: 7px;
+  background: var(--bg-subtle);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.profile-action-btn:hover {
+  background: var(--bg-hover);
+}
+
+/* Free Fire Identity Card (Integrated from FFGram into clean light UI) */
+.ff-identity-card {
+  margin: 12px 14px 0;
+  padding: 12px 14px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-strong);
+}
+
+.ff-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ff-card-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.ff-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  text-align: center;
+  background: var(--bg-app);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 8px 6px;
+}
+
+.ff-stat-cell strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ff-stat-cell span {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.ff-disclaimer-note {
+  margin-top: 8px;
+  font-size: 10.5px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+.profile-content-tabs {
+  height: 44px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--border-light);
+  margin-top: 12px;
+}
+
+.profile-content-tabs button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+.profile-content-tabs button span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+}
+
+.profile-content-tabs button.active {
+  color: var(--text-primary);
+  border-top: 1.5px solid var(--text-primary);
+  margin-top: -1px;
+}
+
+.profile-post-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.profile-post-tile {
+  aspect-ratio: 1;
+  background: linear-gradient(135deg, #feda75 0%, #d62976 60%, #4f5bd5 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.profile-post-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reel-grid-tile {
+  aspect-ratio: 9 / 15;
+  position: relative;
+  background: linear-gradient(160deg, #18181b 0%, #3f3f46 52%, #18181b 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.reel-grid-tile.alt-reel {
+  background: linear-gradient(160deg, #1e1b4b 0%, #701a75 52%, #111827 100%);
+}
+
+.reel-tile-views {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+}
+
+.friend-profile-view {
+  background-color: var(--bg-app);
+  min-height: calc(100dvh - 112px);
+}
+
+.friend-action-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.friend-follow-btn {
+  height: 34px;
+  border-radius: 8px;
+  background-color: var(--accent-blue);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.friend-follow-btn.following {
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+}
+
+.friend-msg-btn {
+  height: 34px;
+  border-radius: 8px;
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.section-card {
+  margin: 12px 14px;
+  padding: 13px;
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-app);
+  border: 1px solid var(--border-strong);
+}
+
+.section-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.section-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.mini-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background-color: var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.guild-member-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.guild-member-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-app);
+  border: 1px solid var(--border-light);
+}
+
+.remove-member-btn {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--danger-red);
+  background-color: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+}
+
+.registered-slot-box {
+  margin-top: 10px;
+  padding: 11px;
+  border-radius: var(--radius-md);
+  background-color: var(--success-bg);
+  border: 1px solid var(--success-border);
+  color: var(--success-green);
+  font-size: 12px;
+}
+
+/* =====================================================================
+9. MODALS, UPLOAD PREVIEWS, MENU SHEET & TOAST
+===================================================================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 60;
+}
+
+.modal-box {
+  width: 100%;
+  max-width: 420px;
+  max-height: 88dvh;
+  overflow-y: auto;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  border-radius: 12px;
+  padding: 18px 16px;
+  box-shadow: var(--shadow-modal);
+  border: 1px solid var(--border-strong);
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.create-preview {
+  width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+  border-radius: 8px;
+  background: var(--bg-canvas);
+  border: 1px solid var(--border-strong);
+  margin-top: 6px;
+  display: none;
+}
+
+.upload-drop {
+  display: block;
+  padding: 16px;
+  border: 1px dashed #c7c7c7;
+  border-radius: 8px;
+  text-align: center;
+  color: var(--text-secondary);
+  background: var(--bg-canvas);
+  cursor: pointer;
+}
+
+.upload-drop input {
+  display: none;
+}
+
+.social-notice {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 4px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.social-notice small {
+  display: block;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.menu-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 2px 12px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 16px;
+}
+
+.profile-menu-list {
+  display: flex;
+  flex-direction: column;
+  padding-top: 4px;
+}
+
+.profile-menu-list button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  padding: 12px 4px;
+  font-size: 18px;
+  border-bottom: 1px solid var(--bg-subtle);
+  color: var(--text-primary);
+}
+
+.profile-menu-list button span {
+  font-size: 14px;
+}
+
+.profile-menu-list .menu-logout {
+  color: var(--danger-red);
+}
+
+.edit-avatar-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 0 12px;
+}
+
+.edit-avatar-row > div:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.edit-avatar-row label {
+  color: var(--accent-blue);
+  font-weight: 700;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.edit-avatar-row input {
+  font-size: 11px;
+  max-width: 210px;
+}
+
+.edit-field-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 2px 0 -4px;
+}
+
+.new-message-user {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 10px 2px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.new-message-user span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.new-message-user small {
+  color: var(--text-muted);
+}
+
+.live-preview-cover {
+  background: linear-gradient(135deg, #feda75 0%, #d62976 55%, #4f5bd5 100%);
+  color: #ffffff;
+  border-radius: 10px;
+  padding: 28px 16px;
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.toast-banner {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 380px;
+  padding: 9px 16px;
+  border-radius: var(--radius-full);
+  background-color: #262626;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  z-index: 80;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+@media (min-width: 700px) {
+  .viewport-shell {
+    max-width: 630px;
+    margin: 20px auto;
+    min-height: calc(100dvh - 40px);
+    border: 1px solid var(--border-strong);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  #appShell {
+    min-height: calc(100dvh - 40px);
+  }
+  .bottom-nav {
+    bottom: 20px;
+    border-radius: 0 0 3px 3px;
+  }
+}
+
+@media (max-width: 420px) {
+  .login-card {
+    padding: 26px 20px 20px;
+  }
+  .top-brand {
+    font-size: 22px;
+  }
+  .profile-top-row {
+    gap: 12px;
+  }
+  .ff-stats-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+</style>
+</head>
+<body>
+<div class="viewport-shell" id="viewportShell">
+  <!-- ===================================================================
+  LOGIN SCREEN (#loginScreen)
+  =================================================================== -->
+  <section id="loginScreen" aria-label="vXm Booyah Sign In">
+    <div class="login-card">
+      <div class="brand-header">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+        </div>
+        <h1 class="instagram-wordmark">vXm Booyah</h1>
+        <p class="login-tagline">Share your Free Fire moments with the world.</p>
+        <p class="brand-sub">FF UID Identity • Guilds • Reels • Live • FREE Scrims</p>
+        <p class="demo-notice">DEMO BUILD · Self-entered Free Fire UID/stats &amp; sample OTP only · Automatic Garena sync requires an official integration</p>
+      </div>
+
+      <div class="auth-mode-switch" role="tablist">
+        <button type="button" id="modePasswordBtn" class="auth-mode-btn active" onclick="setAuthMode('password')">Password Login</button>
+        <button type="button" id="modeOtpBtn" class="auth-mode-btn" onclick="setAuthMode('otp')">OTP Login</button>
+      </div>
+
+      <!-- Password Login Form -->
+      <form id="passwordLoginForm" class="form-stack" onsubmit="handlePasswordLogin(event)" novalidate>
+        <input
+          id="loginIdentifier"
+          type="text"
+          class="field-input"
+          placeholder="Email, @handle, Friend ID, FF UID, or +91 mobile"
+          autocomplete="username"
+          oninput="clearLoginError()"
+        />
+
+        <div class="password-box">
+          <input
+            id="loginPassword"
+            type="password"
+            class="field-input"
+            placeholder="Password"
+            autocomplete="current-password"
+            oninput="clearLoginError()"
+          />
+          <button
+            type="button"
+            id="togglePassBtn"
+            class="password-toggle-btn"
+            onclick="togglePasswordVisibility()"
+          >
+            Show
+          </button>
+        </div>
+
+        <div id="loginErrorMsg" class="error-alert hidden-view" role="alert"></div>
+
+        <button type="submit" class="btn-primary">Log in</button>
+      </form>
+
+      <!-- OTP Login Form -->
+      <form id="otpLoginForm" class="form-stack hidden-view" onsubmit="handleOtpLogin(event)" novalidate>
+        <input
+          id="otpIdentifier"
+          type="text"
+          class="field-input"
+          placeholder="Email or +91 Mobile Number (e.g., +91 98765 43210)"
+          oninput="clearLoginError()"
+        />
+        <div style="display:flex; gap:8px;">
+          <input
+            id="otpCodeInput"
+            type="text"
+            class="field-input"
+            maxlength="6"
+            placeholder="6-digit OTP (demo: 246810)"
+            oninput="clearLoginError()"
+          />
+          <button type="button" class="btn-secondary-outline" style="width:110px; flex-shrink:0;" onclick="sendDemoOtp()">
+            Send OTP
+          </button>
+        </div>
+        <div id="otpErrorMsg" class="error-alert hidden-view" role="alert"></div>
+        <button type="submit" class="btn-primary">Verify &amp; Log in</button>
+      </form>
+
+      <div class="divider-row">or</div>
+
+      <button type="button" class="btn-secondary-outline" onclick="openCreateAccountModal()">
+        Create new account
+      </button>
+
+      <!-- Quick Login Credentials Box -->
+      <div class="quick-login-card">
+        <div class="quick-login-title">
+          <span>Quick Login Credentials</span>
+          <button type="button" style="font-size:11.5px; color:var(--accent-blue); font-weight:700;" onclick="fillAndLoginPrimaryDemo()">
+            1-Tap Fill &amp; Enter
+          </button>
+        </div>
+        <div class="cred-line">
+          Email: <code>vxm.player@vxm.gg</code> &bull; UID: <code>774829104</code><br />
+          Password: <code>vxm12345</code>
+        </div>
+        <div class="demo-pill-row" id="demoAccountPills"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+  MAIN 5-TAB APPLICATION SHELL (#appShell)
+  =================================================================== -->
+  <section id="appShell" class="hidden-view" aria-label="vXm Booyah App">
+    <header class="top-header">
+      <div class="top-brand">vXm Booyah</div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" title="Go Live Preview" onclick="openGoLiveModal()" aria-label="Go Live">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="2"></circle>
+            <path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"></path>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" title="Create Post" onclick="openCreatePostModal()" aria-label="Create post">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" title="Notifications" onclick="openNotificationsModal()" aria-label="Notifications">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/>
+            <path d="M10 21h4"/>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" title="Messages" onclick="switchTab('chat')" aria-label="Messages">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 11.5a8.4 8.4 0 0 1-9 8.5 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7A8.4 8.4 0 0 1 4 11.5 8.5 8.5 0 0 1 12.5 3h.5a8.5 8.5 0 0 1 8 8z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="tabContent" class="tab-content-area"></main>
+
+    <nav class="bottom-nav" aria-label="Primary Navigation">
+      <button type="button" class="nav-item active" data-tab="home" onclick="switchTab('home')" aria-label="Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+          <polyline points="9 22 9 12 15 12 15 22"></polyline>
+        </svg>
+        <span>Home</span>
+      </button>
+
+      <button type="button" class="nav-item" data-tab="search" onclick="switchTab('search')" aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <span>Search</span>
+      </button>
+
+      <button type="button" class="nav-item" data-tab="shorts" onclick="switchTab('shorts')" aria-label="Reels">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="20" rx="4"></rect>
+          <polygon points="10 8 16 12 10 16 10 8"></polygon>
+        </svg>
+        <span>Shorts</span>
+      </button>
+
+      <button type="button" class="nav-item" data-tab="chat" onclick="switchTab('chat')" aria-label="Chat">
+        <span id="chatUnreadDot" class="nav-dot hidden-view"></span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+        </svg>
+        <span>Chat</span>
+      </button>
+
+      <button type="button" class="nav-item" data-tab="profile" onclick="switchTab('profile')" aria-label="Profile">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+          <circle cx="12" cy="7" r="4"></circle>
+        </svg>
+        <span>Profile</span>
+      </button>
+    </nav>
+  </section>
+</div>
+
+<!-- Modal Backdrop -->
+<div id="modalOverlay" class="modal-overlay hidden-view" onclick="handleModalBackdropClick(event)">
+  <div id="modalBox" class="modal-box" onclick="event.stopPropagation()"></div>
+</div>
+
+<!-- Toast Banner -->
+<div id="toastBanner" class="toast-banner hidden-view"></div>
+
+<script>
+/* =====================================================================
+1. STATE SCHEMA & PERSISTENCE (vxm_booyah_ffgram_v1)
+===================================================================== */
+const STORAGE_KEY = 'vxm_booyah_ffgram_v1';
+
+function escapeHtml(str) {
+  return String(str ?? '').replace(/[&<>"']/g, (ch) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[ch]));
+}
+
+function createInitialState() {
+  return {
+    isLoggedIn: false,
+    currentUserId: 'u_player',
+    activeTab: 'home',
+    searchQuery: '',
+    searchFilter: 'Top',
+    chatSubTab: 'Primary',
+    chatSearch: '',
+    activeChatUserId: null,
+    viewingUserId: null,
+    viewingUserTab: 'posts',
+    profileContentTab: 'posts',
+    users: {
+      u_player: {
+        id: 'u_player',
+        friendId: 'VXM100',
+        name: 'VXM Player',
+        ign: 'VXM_BOOYAH',
+        handle: '@vxm_player',
+        email: 'vxm.player@vxm.gg',
+        phone: '+91 98765 43210',
+        password: 'vxm12345',
+        ffUid: '774829104',
+        ffLevel: 'Lv. 68',
+        ffRank: 'Heroic ★★★★',
+        ffGuildName: 'vXm Booyah Guild',
+        ffLoadout: 'M1887 / Desert Eagle',
+        role: 'Guild Leader • Rusher',
+        bio: 'vXm Booyah official competitor • Daily FREE Scrims & Custom Rooms',
+        noteText: 'Scrims @ 7 PM 🔥',
+        color: '#d62976',
+        verified: true,
+        followers: 1240,
+        followingCount: 184
+      },
+      u_raistar: {
+        id: 'u_raistar',
+        friendId: 'VXM101',
+        name: 'RAISTAR_YT',
+        ign: 'RAISTAR_YT',
+        handle: '@raistar_ff',
+        email: 'raistar@vxm.gg',
+        phone: '+91 98111 22334',
+        password: 'booyah123',
+        ffUid: '554120983',
+        ffLevel: 'Lv. 76',
+        ffRank: 'Grandmaster',
+        ffGuildName: 'GYAN_GAMING',
+        ffLoadout: 'Desert Eagle / MP40',
+        role: 'One-Tap King • Rusher',
+        bio: '1v4 Desert Eagle one-tap clutch highlights • Rank push live',
+        noteText: 'Rank push live 🔥',
+        color: '#fa7e1e',
+        verified: true,
+        followers: 14280,
+        followingCount: 92
+      },
+      u_vincenzo: {
+        id: 'u_vincenzo',
+        friendId: 'VXM102',
+        name: 'VINCENZO',
+        ign: 'VINCENZO',
+        handle: '@vincenzo_op',
+        email: 'vincenzo@vxm.gg',
+        phone: '+91 98222 33445',
+        password: 'cobra123',
+        ffUid: '663981204',
+        ffLevel: 'Lv. 74',
+        ffRank: 'Grandmaster',
+        ffGuildName: 'OVERPOWER',
+        ffLoadout: 'Cobra MP40 / AWM',
+        role: 'Sniper • Custom Host',
+        bio: 'Custom room host & Cobra MP40 highlight creator',
+        noteText: 'Drop UID for custom!',
+        color: '#962fbf',
+        verified: true,
+        followers: 9842,
+        followingCount: 140
+      },
+      u_ruok: {
+        id: 'u_ruok',
+        friendId: 'VXM103',
+        name: 'RUOK_FF',
+        ign: 'RUOK_FF',
+        handle: '@ruok_ff',
+        email: 'ruok@vxm.gg',
+        phone: '+91 98333 44556',
+        password: 'ruok123',
+        ffUid: '882019374',
+        ffLevel: 'Lv. 72',
+        ffRank: 'Heroic ★★★★★',
+        ffGuildName: 'RUOK_ELITE',
+        ffLoadout: 'M1887 / Woodpecker',
+        role: 'Headshot Specialist',
+        bio: 'Gloo wall + M1887 headshot combos • Clash Squad',
+        noteText: 'CS Rank push',
+        color: '#4f5bd5',
+        verified: true,
+        followers: 8420,
+        followingCount: 78
+      },
+      u_riya: {
+        id: 'u_riya',
+        friendId: 'VXM104',
+        name: 'Riya Sharma',
+        ign: 'RIYA_SNIPER',
+        handle: '@riya_sniper',
+        email: 'riya@vxm.gg',
+        phone: '+91 98444 55667',
+        password: 'sniper123',
+        ffUid: '449102837',
+        ffLevel: 'Lv. 65',
+        ffRank: 'Master ★★★',
+        ffGuildName: 'vXm Booyah Guild',
+        ffLoadout: 'Double AWM / M82B',
+        role: 'Sniper • Supporter',
+        bio: 'AWM one-tap highlights & FREE scrim caster',
+        noteText: 'AWM practice room',
+        color: '#e1306c',
+        verified: true,
+        followers: 1520,
+        followingCount: 215
+      },
+      u_ajjubhai: {
+        id: 'u_ajjubhai',
+        friendId: 'VXM105',
+        name: 'AJJUBHAI94',
+        ign: 'AJJUBHAI94',
+        handle: '@ajjubhai94',
+        email: 'ajju@vxm.gg',
+        phone: '+91 98555 66778',
+        password: 'total123',
+        ffUid: '451012596',
+        ffLevel: 'Lv. 75',
+        ffRank: 'Heroic ★★★★',
+        ffGuildName: 'TOTAL_GAMING',
+        ffLoadout: 'AWM / SCAR',
+        role: 'IGL • Tactician',
+        bio: 'Bermuda strategy, squad comms & FREE tournament host',
+        noteText: 'FREE slot open',
+        color: '#168b55',
+        verified: true,
+        followers: 11200,
+        followingCount: 112
+      }
+    },
+    followingIds: ['u_raistar', 'u_vincenzo', 'u_riya'],
+    stories: [
+      { id: 'st1', userId: 'u_raistar', tag: 'ONE-TAP', title: '1v4 Desert Eagle Clutch in Bermuda', time: '14m ago', seen: false },
+      { id: 'st2', userId: 'u_vincenzo', tag: 'CUSTOM', title: 'Cobra MP40 Custom Room Lobby', time: '35m ago', seen: false },
+      { id: 'st3', userId: 'u_ruok', tag: 'REELS', title: 'Gloo Wall + M1887 Sensitivity', time: '1h ago', seen: false },
+      { id: 'st4', userId: 'u_riya', tag: 'FREE ROOM', title: 'Zero Entry Scrims Tonight 8 PM', time: '2h ago', seen: true }
+    ],
+    posts: [
+      {
+        id: 'p1',
+        authorId: 'u_raistar',
+        kind: 'POST',
+        badge: '🎯 ONE TAP CLUTCH',
+        headline: '1v4 Desert Eagle One-Tap Clutch on Factory Roof!',
+        subtitle: 'Bermuda Rank • Lv. 76 Grandmaster',
+        caption: '1v4 Desert Eagle one-tap clutch! 🔥🎯 #FreeFire #vXmBooyah',
+        likes: 1428,
+        likedByMe: false,
+        savedByMe: false,
+        comments: [
+          { author: 'VINCENZO', text: 'Insane aim bro 🔥' },
+          { author: 'Riya Sharma', text: 'Cleanest one-tap!' }
+        ]
+      },
+      {
+        id: 'p2',
+        authorId: 'u_vincenzo',
+        kind: 'LIVE + VIDEO',
+        badge: 'LIVE + VIDEO',
+        headline: 'New Cobra MP40 Unlocked • Drop UID for Custom Room',
+        subtitle: '850 watching • OVERPOWER Guild',
+        caption: 'New Cobra MP40 unlocked. Drop your Free Fire UID for custom room! 🐍',
+        likes: 984,
+        likedByMe: false,
+        savedByMe: false,
+        comments: [
+          { author: 'VXM Player', text: 'UID 774829104 ready!' }
+        ]
+      },
+      {
+        id: 'p3',
+        authorId: 'u_ajjubhai',
+        kind: 'POST',
+        badge: 'FREE SCRIMS',
+        headline: 'Evening Squad Scrims • 100% FREE Entry Slot',
+        subtitle: 'Purgatory • TOTAL_GAMING',
+        caption: 'Full match highlights and live custom room IDs for vXm Booyah squads.',
+        likes: 642,
+        likedByMe: false,
+        savedByMe: false,
+        comments: []
+      },
+      {
+        id: 'p4',
+        authorId: 'u_ruok',
+        kind: 'POST',
+        badge: '🔫 M1887 COMBO',
+        headline: '360° Gloo Wall + Double M1887 Headshot Setup',
+        subtitle: 'Clash Squad Ranked • RUOK_ELITE',
+        caption: 'Fast crouch gloo wall + M1887 drag sensitivity test! 🔥',
+        likes: 1120,
+        likedByMe: false,
+        savedByMe: false,
+        comments: [{ author: 'RAISTAR_YT', text: 'Clean movement!' }]
+      },
+      {
+        id: 'p5',
+        authorId: 'u_riya',
+        kind: 'POST',
+        badge: '🎯 DOUBLE AWM',
+        headline: 'No-Scope Double AWM Squad Wipe in Clock Tower',
+        subtitle: 'Bermuda Remastered • vXm Booyah Guild',
+        caption: 'Quick-switch AWM practice before tonight’s FREE scrims 🎯',
+        likes: 530,
+        likedByMe: false,
+        savedByMe: false,
+        comments: []
+      },
+      {
+        id: 'p6',
+        authorId: 'u_player',
+        kind: 'POST',
+        badge: '🏆 BOOYAH WIN',
+        headline: '18-Kill Squad Booyah in vXm Scrims Finals',
+        subtitle: 'Bermuda • vXm Booyah Guild',
+        caption: 'GGs to the Core 5 roster! Drop your UID if you want to join our guild.',
+        likes: 412,
+        likedByMe: true,
+        savedByMe: false,
+        comments: []
+      }
+    ],
+    shorts: [
+      {
+        id: 'sh1',
+        creatorId: 'u_ruok',
+        altBg: false,
+        title: 'Gloo Wall + M1887 Headshot 🤯🔥',
+        tag: '#FreeFireReels #RUOK_FF #vXmBooyah',
+        views: '84.2K',
+        likes: 1240,
+        likedByMe: false,
+        comments: [{ author: 'RAISTAR_YT', text: 'Speed and crosshair placement on point.' }]
+      },
+      {
+        id: 'sh2',
+        creatorId: 'u_player',
+        altBg: true,
+        title: '1v4 Squad Wipe Under 12 Seconds',
+        tag: '#vXmBooyah #FreeFireShorts',
+        views: '18.4K',
+        likes: 920,
+        likedByMe: false,
+        comments: [{ author: 'Riya Sharma', text: 'Clean rush!' }]
+      },
+      {
+        id: 'sh3',
+        creatorId: 'u_riya',
+        altBg: false,
+        title: 'Double AWM Quick-Switch Sensitivity Guide',
+        tag: '#SniperClips #Booyah',
+        views: '24.1K',
+        likes: 1340,
+        likedByMe: false,
+        comments: []
+      },
+      {
+        id: 'sh4',
+        creatorId: 'u_raistar',
+        altBg: true,
+        title: 'Desert Eagle 4-Tap Ace in Clash Squad 🔥',
+        tag: '#RAISTAR #OneTap #FreeFire',
+        views: '142.8K',
+        likes: 3420,
+        likedByMe: false,
+        comments: [{ author: 'VINCENZO', text: 'Unstoppable!' }]
+      },
+      {
+        id: 'sh5',
+        creatorId: 'u_vincenzo',
+        altBg: false,
+        title: 'Cobra MP40 Max Level + 1v3 Rush Clutch 🐍',
+        tag: '#VINCENZO #CobraMP40 #Booyah',
+        views: '96.5K',
+        likes: 2150,
+        likedByMe: false,
+        comments: []
+      },
+      {
+        id: 'sh6',
+        creatorId: 'u_ajjubhai',
+        altBg: true,
+        title: 'Last Zone 200 IQ Healing & Grenade Play',
+        tag: '#AJJUBHAI94 #TotalGaming #FF',
+        views: '110.3K',
+        likes: 2890,
+        likedByMe: false,
+        comments: []
+      }
+    ],
+    guilds: {
+      u_player: {
+        ownerId: 'u_player',
+        guildName: 'vXm Booyah Guild',
+        memberIds: ['u_player', 'u_raistar', 'u_vincenzo', 'u_riya', 'u_ruok']
+      },
+      u_raistar: {
+        ownerId: 'u_raistar',
+        guildName: 'GYAN_GAMING',
+        memberIds: ['u_raistar', 'u_player', 'u_ruok']
+      },
+      u_vincenzo: {
+        ownerId: 'u_vincenzo',
+        guildName: 'OVERPOWER',
+        memberIds: ['u_vincenzo', 'u_riya', 'u_ajjubhai']
+      },
+      u_ruok: {
+        ownerId: 'u_ruok',
+        guildName: 'RUOK_ELITE',
+        memberIds: ['u_ruok', 'u_player']
+      },
+      u_riya: {
+        ownerId: 'u_riya',
+        guildName: 'vXm Booyah Guild',
+        memberIds: ['u_riya', 'u_player']
+      },
+      u_ajjubhai: {
+        ownerId: 'u_ajjubhai',
+        guildName: 'TOTAL_GAMING',
+        memberIds: ['u_ajjubhai', 'u_raistar']
+      }
+    },
+    tournaments: [
+      {
+        id: 't_free_1',
+        title: 'vXm FREE Booyah Scrims #14',
+        hostId: 'u_raistar',
+        map: 'Bermuda',
+        time: 'Today • 8:00 PM IST',
+        entryFee: 'FREE',
+        totalSlots: 12,
+        roomId: 'VXM-88421',
+        roomPass: '7799',
+        registeredSlots: []
+      },
+      {
+        id: 't_free_2',
+        title: 'Midnight FREE Squad Clash',
+        hostId: 'u_vincenzo',
+        map: 'Purgatory',
+        time: 'Today • 10:00 PM IST',
+        entryFee: 'FREE',
+        totalSlots: 12,
+        roomId: 'VXM-51904',
+        roomPass: '4040',
+        registeredSlots: []
+      }
+    ],
+    chats: {
+      u_player: {
+        u_raistar: {
+          unread: true,
+          request: false,
+          messages: [
+            { from: 'them', text: 'Hey! FREE Booyah Scrims #14 slots are open for your guild.' },
+            { from: 'me', text: 'Awesome, linking my FF UID and checking the slot now!' }
+          ]
+        },
+        u_vincenzo: {
+          unread: false,
+          request: false,
+          messages: [
+            { from: 'them', text: 'Drop your UID for tonight’s Cobra MP40 custom room.' }
+          ]
+        },
+        u_ajjubhai: {
+          unread: true,
+          request: true,
+          messages: [
+            { from: 'them', text: 'Requesting a friendly guild scrim match.' }
+          ]
+        }
+      }
+    }
+  };
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return createInitialState();
+    const parsed = JSON.parse(raw);
+    const base = createInitialState();
+    return {
+      ...base,
+      ...parsed,
+      users: { ...base.users, ...(parsed.users || {}) },
+      guilds: { ...base.guilds, ...(parsed.guilds || {}) },
+      chats: { ...base.chats, ...(parsed.chats || {}) },
+      posts: Array.isArray(parsed.posts) ? parsed.posts : base.posts,
+      shorts: Array.isArray(parsed.shorts) ? parsed.shorts : base.shorts,
+      stories: Array.isArray(parsed.stories) ? parsed.stories : base.stories,
+      tournaments: Array.isArray(parsed.tournaments) ? parsed.tournaments : base.tournaments
+    };
+  } catch (e) {
+    return createInitialState();
+  }
+}
+
+let state = loadState();
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {
+    // Ignore storage quota warnings
+  }
+}
+
+function currentUser() {
+  return state.users[state.currentUserId] || state.users.u_player;
+}
+
+function getUserGuild(userId) {
+  const u = state.users[userId];
+  const existing = state.guilds[userId];
+  if (existing) {
+    if (!Array.isArray(existing.memberIds) || existing.memberIds.length === 0) {
+      existing.memberIds = [userId];
+    }
+    if (!existing.memberIds.includes(userId)) {
+      existing.memberIds.unshift(userId);
+    }
+    existing.memberIds = existing.memberIds.slice(0, 20);
+    return existing;
+  }
+  const created = {
+    ownerId: userId,
+    guildName: (u && u.ffGuildName) ? u.ffGuildName : `${(u && u.name ? u.name.split(' ')[0] : 'Player')} Guild`,
+    memberIds: [userId]
+  };
+  state.guilds[userId] = created;
+  return created;
+}
+
+/* =====================================================================
+2. SHARE, TOAST & MODAL HELPERS
+===================================================================== */
+async function copyShareLink(path) {
+  const url = `${window.location.href.split('#')[0]}#${path}`;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(url);
+    } else {
+      const helper = document.createElement('textarea');
+      helper.value = url;
+      helper.setAttribute('readonly', '');
+      helper.style.position = 'fixed';
+      helper.style.opacity = '0';
+      document.body.appendChild(helper);
+      helper.select();
+      const copied = document.execCommand('copy');
+      helper.remove();
+      if (!copied) throw new Error('Clipboard unavailable');
+    }
+    showToast('Share link copied!');
+  } catch (error) {
+    showToast('Could not copy link on this browser');
+  }
+}
+function sharePost(postId) { copyShareLink(`post-${encodeURIComponent(postId)}`); }
+function shareShort(shortId) { copyShareLink(`short-${encodeURIComponent(shortId)}`); }
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById('toastBanner');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.remove('hidden-view');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    el.classList.add('hidden-view');
+  }, 2400);
+}
+
+function openModal(html) {
+  const overlay = document.getElementById('modalOverlay');
+  const box = document.getElementById('modalBox');
+  if (!overlay || !box) return;
+  box.innerHTML = html;
+  overlay.classList.remove('hidden-view');
+}
+
+function closeModal() {
+  const overlay = document.getElementById('modalOverlay');
+  const box = document.getElementById('modalBox');
+  if (overlay) overlay.classList.add('hidden-view');
+  if (box) box.innerHTML = '';
+}
+
+function handleModalBackdropClick(e) {
+  if (e.target && e.target.id === 'modalOverlay') {
+    closeModal();
+  }
+}
+
+/* =====================================================================
+3. LOGIN & ACCOUNT CREATION LOGIC (WITH FREE FIRE UID & STATS)
+===================================================================== */
+function syncShellVisibility() {
+  const loginEl = document.getElementById('loginScreen');
+  const appEl = document.getElementById('appShell');
+  if (!loginEl || !appEl) return;
+  if (state.isLoggedIn) {
+    loginEl.classList.add('hidden-view');
+    appEl.classList.remove('hidden-view');
+  } else {
+    appEl.classList.add('hidden-view');
+    loginEl.classList.remove('hidden-view');
+  }
+}
+
+function setAuthMode(mode) {
+  clearLoginError();
+  const pwBtn = document.getElementById('modePasswordBtn');
+  const otpBtn = document.getElementById('modeOtpBtn');
+  const pwForm = document.getElementById('passwordLoginForm');
+  const otpForm = document.getElementById('otpLoginForm');
+  if (mode === 'otp') {
+    pwBtn.classList.remove('active');
+    otpBtn.classList.add('active');
+    pwForm.classList.add('hidden-view');
+    otpForm.classList.remove('hidden-view');
+  } else {
+    otpBtn.classList.remove('active');
+    pwBtn.classList.add('active');
+    otpForm.classList.add('hidden-view');
+    pwForm.classList.remove('hidden-view');
+  }
+}
+
+function togglePasswordVisibility() {
+  const input = document.getElementById('loginPassword');
+  const btn = document.getElementById('togglePassBtn');
+  if (!input || !btn) return;
+  const isHidden = input.type === 'password';
+  input.type = isHidden ? 'text' : 'password';
+  btn.textContent = isHidden ? 'Hide' : 'Show';
+}
+
+function clearLoginError() {
+  const err1 = document.getElementById('loginErrorMsg');
+  const err2 = document.getElementById('otpErrorMsg');
+  const idInp = document.getElementById('loginIdentifier');
+  const pwInp = document.getElementById('loginPassword');
+  if (err1) { err1.textContent = ''; err1.classList.add('hidden-view'); }
+  if (err2) { err2.textContent = ''; err2.classList.add('hidden-view'); }
+  if (idInp) idInp.classList.remove('input-error');
+  if (pwInp) pwInp.classList.remove('input-error');
+}
+
+function showLoginError(message, targetIds = []) {
+  const activeOtp = !document.getElementById('otpLoginForm').classList.contains('hidden-view');
+  const errBox = document.getElementById(activeOtp ? 'otpErrorMsg' : 'loginErrorMsg');
+  if (errBox) {
+    errBox.textContent = message;
+    errBox.classList.remove('hidden-view');
+  }
+  targetIds.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('input-error');
+  });
+}
+
+function normalizeDigits(val) {
+  return String(val || '').replace(/\D/g, '');
+}
+
+function findUserByIdentifier(rawInput) {
+  const trimmed = String(rawInput || '').trim().toLowerCase();
+  if (!trimmed) return null;
+  const digits = normalizeDigits(trimmed);
+
+  for (const u of Object.values(state.users)) {
+    const email = String(u.email || '').toLowerCase();
+    const handle = String(u.handle || '').toLowerCase();
+    const handleNoAt = handle.replace(/^@/, '');
+    const friendId = String(u.friendId || '').toLowerCase();
+    const ffUid = String(u.ffUid || '').toLowerCase();
+    const userDigits = normalizeDigits(u.phone);
+
+    if (
+      trimmed === email ||
+      trimmed === handle ||
+      trimmed === handleNoAt ||
+      trimmed === friendId ||
+      trimmed === ffUid ||
+      (digits.length >= 10 && userDigits.endsWith(digits.slice(-10)))
+    ) {
+      return u;
+    }
+  }
+  return null;
+}
+
+function handlePasswordLogin(event) {
+  if (event) event.preventDefault();
+  clearLoginError();
+
+  const idInput = document.getElementById('loginIdentifier');
+  const pwInput = document.getElementById('loginPassword');
+  const identifier = (idInput ? idInput.value : '').trim();
+  const password = (pwInput ? pwInput.value : '').trim();
+
+  if (!identifier && !password) {
+    showLoginError('Please enter your Email, @Handle, FF UID, or +91 Mobile and Password.', ['loginIdentifier', 'loginPassword']);
+    return;
+  }
+  if (!identifier) {
+    showLoginError('Please enter your Email, @Handle, Friend ID, FF UID, or +91 Mobile.', ['loginIdentifier']);
+    return;
+  }
+  if (!password) {
+    showLoginError('Please enter your password.', ['loginPassword']);
+    return;
+  }
+
+  const matchedUser = findUserByIdentifier(identifier);
+  if (!matchedUser) {
+    showLoginError('Account not found for that Email / @Handle / FF UID / Mobile.', ['loginIdentifier']);
+    return;
+  }
+  if (String(matchedUser.password || '') !== password) {
+    showLoginError('Incorrect password. Please check and try again.', ['loginPassword']);
+    return;
+  }
+  completeLogin(matchedUser.id);
+}
+
+function sendDemoOtp() {
+  clearLoginError();
+  const idVal = (document.getElementById('otpIdentifier').value || '').trim();
+  if (!idVal) {
+    showLoginError('Enter an email or +91 mobile number first to send OTP.', ['otpIdentifier']);
+    return;
+  }
+  const user = findUserByIdentifier(idVal);
+  if (!user) {
+    showLoginError('No account matches that email or mobile number.', ['otpIdentifier']);
+    return;
+  }
+  document.getElementById('otpCodeInput').value = '246810';
+  showToast('Demo OTP: 246810 • No real SMS is sent in demo mode');
+}
+
+function handleOtpLogin(event) {
+  if (event) event.preventDefault();
+  clearLoginError();
+  const idVal = (document.getElementById('otpIdentifier').value || '').trim();
+  const otpVal = (document.getElementById('otpCodeInput').value || '').trim();
+
+  if (!idVal) {
+    showLoginError('Please enter your registered email or +91 mobile number.', ['otpIdentifier']);
+    return;
+  }
+  const user = findUserByIdentifier(idVal);
+  if (!user) {
+    showLoginError('Account not found for that email or mobile number.', ['otpIdentifier']);
+    return;
+  }
+  if (otpVal !== '246810') {
+    showLoginError('Invalid OTP code. Enter 246810 for demo verification.', ['otpCodeInput']);
+    return;
+  }
+  completeLogin(user.id);
+}
+
+function fillAndLoginPrimaryDemo() {
+  clearLoginError();
+  const idInp = document.getElementById('loginIdentifier');
+  const pwInp = document.getElementById('loginPassword');
+  if (idInp) idInp.value = 'vxm.player@vxm.gg';
+  if (pwInp) pwInp.value = 'vxm12345';
+  completeLogin('u_player');
+}
+
+function completeLogin(userId) {
+  if (!state.users[userId]) return;
+  clearLoginError();
+  state.currentUserId = userId;
+  state.isLoggedIn = true;
+  state.activeTab = 'home';
+  state.activeChatUserId = null;
+  state.viewingUserId = null;
+  if (!state.chats[userId]) {
+    state.chats[userId] = {};
+  }
+  saveState();
+  syncShellVisibility();
+  renderApp();
+  showToast(`Signed in as ${state.users[userId].name}`);
+}
+
+function logoutToLogin() {
+  state.isLoggedIn = false;
+  state.activeChatUserId = null;
+  state.viewingUserId = null;
+  saveState();
+  syncShellVisibility();
+  renderDemoPills();
+  showToast('Logged out');
+}
+
+function renderDemoPills() {
+  const container = document.getElementById('demoAccountPills');
+  if (!container) return;
+  const presets = ['u_player', 'u_raistar', 'u_vincenzo'];
+  container.innerHTML = presets
+    .filter((id) => state.users[id])
+    .map((id) => {
+      const u = state.users[id];
+      return `<button type="button" class="demo-pill" onclick="completeLogin('${u.id}')">${escapeHtml(u.name)} (${escapeHtml(u.handle)})</button>`;
+    })
+    .join('');
+}
+
+function isDuplicateName(name, excludeUserId = null) {
+  const target = String(name || '').trim().replace(/\s+/g, ' ').toLowerCase();
+  if (!target) return false;
+  return Object.values(state.users).some((u) => {
+    if (excludeUserId && u.id === excludeUserId) return false;
+    return String(u.name || '').trim().replace(/\s+/g, ' ').toLowerCase() === target;
+  });
+}
+
+function isDuplicateHandle(handle, excludeUserId = null) {
+  let clean = String(handle || '').trim().toLowerCase();
+  if (!clean) return false;
+  if (!clean.startsWith('@')) clean = '@' + clean;
+  return Object.values(state.users).some((u) => {
+    if (excludeUserId && u.id === excludeUserId) return false;
+    return String(u.handle || '').trim().toLowerCase() === clean;
+  });
+}
+
+function openCreateAccountModal() {
+  openModal(`
+    <div class="modal-head">
+      <strong style="font-size:15px;">Create New vXm Booyah Account</strong>
+      <button type="button" onclick="closeModal()" style="font-size:18px; padding:2px 6px;">✕</button>
+    </div>
+    <form class="form-stack" onsubmit="handleCreateAccountSubmit(event)" novalidate>
+      <input id="newAccName" type="text" class="field-input" placeholder="Display Name / IGN (e.g., Devansh_FF)" oninput="clearCreateAccountErr()" />
+      <input id="newAccHandle" type="text" class="field-input" placeholder="Unique @handle (e.g., @devansh_ff)" oninput="clearCreateAccountErr()" />
+      <input id="newAccEmail" type="email" class="field-input" placeholder="Email (e.g., devansh@vxm.gg)" oninput="clearCreateAccountErr()" />
+      <input id="newAccPhone" type="text" class="field-input" placeholder="+91 Mobile Number" value="+91 98600 11223" oninput="clearCreateAccountErr()" />
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <input id="newAccUid" type="text" inputmode="numeric" maxlength="12" class="field-input" placeholder="8–12 digit FF UID" oninput="clearCreateAccountErr()" />
+        <select id="newAccRank" class="field-input">
+          <option value="Heroic">Rank: Heroic</option>
+          <option value="Grandmaster">Rank: Grandmaster</option>
+          <option value="Master">Rank: Master</option>
+          <option value="Diamond IV">Rank: Diamond IV</option>
+          <option value="Platinum III">Rank: Platinum III</option>
+        </select>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <input id="newAccLevel" type="text" class="field-input" placeholder="Level (e.g., Lv. 62)" value="Lv. 60" />
+        <input id="newAccGuild" type="text" class="field-input" placeholder="Guild Name" value="vXm Rookies" />
+      </div>
+      <input id="newAccPass" type="password" class="field-input" placeholder="Password (min 4 chars)" oninput="clearCreateAccountErr()" />
+      <div class="demo-notice">Free Fire UID and stats entered here are saved locally in this demo. Automatic sync requires an official Garena integration.</div>
+      <div id="createAccError" class="error-alert hidden-view" role="alert"></div>
+      <button type="submit" class="btn-primary">Create Account &amp; Enter</button>
+    </form>
+  `);
+}
+
+function clearCreateAccountErr() {
+  const box = document.getElementById('createAccError');
+  if (box) { box.textContent = ''; box.classList.add('hidden-view'); }
+  ['newAccName', 'newAccHandle', 'newAccUid', 'newAccPass'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.remove('input-error');
+  });
+}
+
+function showCreateAccountErr(msg, ids = []) {
+  const box = document.getElementById('createAccError');
+  if (box) { box.textContent = msg; box.classList.remove('hidden-view'); }
+  ids.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('input-error');
+  });
+}
+
+function handleCreateAccountSubmit(event) {
+  if (event) event.preventDefault();
+  clearCreateAccountErr();
+
+  const rawName = (document.getElementById('newAccName').value || '').trim().replace(/\s+/g, ' ');
+  let rawHandle = (document.getElementById('newAccHandle').value || '').trim();
+  const email = (document.getElementById('newAccEmail').value || '').trim();
+  const phone = (document.getElementById('newAccPhone').value || '').trim();
+  const ffUid = (document.getElementById('newAccUid').value || '').trim();
+  const ffRank = (document.getElementById('newAccRank').value || 'Heroic').trim();
+  const ffLevel = (document.getElementById('newAccLevel').value || 'Lv. 60').trim();
+  const ffGuildName = (document.getElementById('newAccGuild').value || 'vXm Squad').trim();
+  const password = (document.getElementById('newAccPass').value || '').trim();
+
+  if (!rawName) {
+    showCreateAccountErr('Display name / IGN is required.', ['newAccName']);
+    return;
+  }
+  if (isDuplicateName(rawName)) {
+    showCreateAccountErr(`Name "${rawName}" already exists. Please pick a unique name.`, ['newAccName']);
+    return;
+  }
+
+  if (!rawHandle) {
+    rawHandle = '@' + rawName.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+  } else if (!rawHandle.startsWith('@')) {
+    rawHandle = '@' + rawHandle;
+  }
+
+  if (isDuplicateHandle(rawHandle)) {
+    showCreateAccountErr(`Handle "${rawHandle}" is already taken.`, ['newAccHandle']);
+    return;
+  }
+
+  if (ffUid && !/^\d{8,12}$/.test(ffUid)) {
+    showCreateAccountErr('Free Fire UID must be an 8 to 12 digit number.', ['newAccUid']);
+    return;
+  }
+
+  if (!password || password.length < 4) {
+    showCreateAccountErr('Please create a password with at least 4 characters.', ['newAccPass']);
+    return;
+  }
+
+  const id = 'u_' + Date.now();
+  const colors = ['#d62976', '#0095f6', '#fa7e1e', '#168b55', '#962fbf', '#4f5bd5'];
+  const validUid = /^\d{8,12}$/.test(ffUid) ? ffUid : String(700000000 + Math.floor(Math.random() * 89999999));
+
+  state.users[id] = {
+    id,
+    friendId: 'VXM' + String(200 + Object.keys(state.users).length),
+    name: rawName,
+    ign: rawName.toUpperCase().replace(/\s+/g, '_'),
+    handle: rawHandle,
+    email: email || `${rawName.toLowerCase().replace(/[^a-z0-9]/g, '')}@vxm.gg`,
+    phone: phone || '+91 98000 00000',
+    password,
+    ffUid: validUid,
+    ffLevel: ffLevel || 'Lv. 60',
+    ffRank: ffRank || 'Heroic',
+    ffGuildName: ffGuildName || `${rawName.split(' ')[0]} Guild`,
+    ffLoadout: 'M1887 / MP40',
+    role: 'Guild Member',
+    bio: 'vXm Booyah player • FREE scrims & custom rooms',
+    noteText: 'GG Booyah!',
+    color: colors[Object.keys(state.users).length % colors.length],
+    verified: false,
+    followers: 1
+  };
+
+  state.guilds[id] = {
+    ownerId: id,
+    guildName: state.users[id].ffGuildName,
+    memberIds: [id]
+  };
+  state.chats[id] = {};
+
+  closeModal();
+  completeLogin(id);
+}
+
+/* =====================================================================
+4. TAB SWITCHING & SHARED RENDER HELPERS
+===================================================================== */
+function switchTab(tabName) {
+  state.activeTab = tabName;
+  state.viewingUserId = null;
+  if (tabName !== 'chat') {
+    state.activeChatUserId = null;
+  }
+  saveState();
+  renderApp();
+}
+
+function updateNavActiveState() {
+  document.querySelectorAll('.bottom-nav .nav-item').forEach((btn) => {
+    const isViewingOther = Boolean(state.viewingUserId);
+    btn.classList.toggle('active', !isViewingOther && btn.dataset.tab === state.activeTab);
+  });
+  const dot = document.getElementById('chatUnreadDot');
+  if (dot) {
+    const myChats = state.chats[state.currentUserId] || {};
+    const hasUnread = Object.values(myChats).some((c) => c && c.unread);
+    dot.classList.toggle('hidden-view', !hasUnread);
+  }
+}
+
+function renderApp() {
+  syncShellVisibility();
+  renderDemoPills();
+  if (!state.isLoggedIn) return;
+
+  updateNavActiveState();
+  const container = document.getElementById('tabContent');
+  if (!container) return;
+
+  if (state.viewingUserId && state.users[state.viewingUserId]) {
+    container.innerHTML = buildFriendProfileViewHtml(state.viewingUserId);
+    container.scrollTop = 0;
+    return;
+  }
+
+  if (state.activeTab === 'home') {
+    container.innerHTML = buildHomeTabHtml();
+  } else if (state.activeTab === 'search') {
+    container.innerHTML = buildSearchTabHtml();
+  } else if (state.activeTab === 'shorts') {
+    container.innerHTML = buildShortsTabHtml();
+  } else if (state.activeTab === 'chat') {
+    container.innerHTML = buildChatTabHtml();
+  } else if (state.activeTab === 'profile') {
+    container.innerHTML = buildProfileTabHtml();
+  }
+}
+
+function avatarHtml(user, size = 38) {
+  const u = user || { name: 'V', color: '#d62976' };
+  const initials = String(u.name || 'V')
+    .split(/[\s_]+/)
+    .map((part) => part[0] || '')
+    .join('')
+    .slice(0, 2)
+    .toUpperCase();
+  const fontSize = Math.max(11, Math.round(size * 0.36));
+  return `<div class="avatar ${u.avatarUrl ? 'avatar-photo' : ''}" style="width:${size}px; height:${size}px; background:${u.color || '#d62976'}; font-size:${fontSize}px;">${u.avatarUrl ? `<img src="${u.avatarUrl}" alt="${escapeHtml(u.name || 'Profile')}" />` : escapeHtml(initials)}</div>`;
+}
+
+function verifiedBadgeHtml(user) {
+  if (!user || !user.verified) return '';
+  return `<span title="Verified" style="display:inline-flex; align-items:center; justify-content:center; width:14px; height:14px; border-radius:50%; background:#0095f6; color:#fff; font-size:9px; font-weight:900;">✓</span>`;
+}
+
+/* =====================================================================
+5. HOME TAB (STORIES + LIVE NOW + INSTAGRAM FEED WITH FF DETAILS)
+===================================================================== */
+function buildHomeTabHtml() {
+  const me = currentUser();
+  const storyCells = [
+    `
+    <div class="story-cell" onclick="openCreateStoryModal()">
+      <div class="story-ring add-ring">
+        <span style="font-size:22px; font-weight:700;">+</span>
+      </div>
+      <span class="story-label">Your story</span>
+    </div>
+    `,
+    ...state.stories.map((st) => {
+      const author = state.users[st.userId] || me;
+      return `
+      <div class="story-cell" onclick="openStoryModal('${st.id}')">
+        <div class="story-ring ${st.seen ? 'seen' : ''}">
+          <div class="story-ring-inner">
+            ${avatarHtml(author, 52)}
+          </div>
+        </div>
+        <span class="story-label">${escapeHtml(st.seen ? author.name : st.tag)}</span>
+      </div>
+      `;
+    })
+  ].join('');
+
+  const liveStreamer = state.users.u_raistar || me;
+  const liveNowHtml = `
+    <div class="live-now-strip">
+      <div style="display:flex; align-items:center; gap:10px; min-width:0; cursor:pointer;" onclick="watchLiveStream('${liveStreamer.id}', 'Rank Push • 2.4K viewers')">
+        ${avatarHtml(liveStreamer, 36)}
+        <div style="min-width:0;">
+          <div style="display:flex; align-items:center; gap:6px; font-size:13px; font-weight:700;">
+            <span>${escapeHtml(liveStreamer.name)}</span>
+            <span class="live-pill-badge">● LIVE</span>
+          </div>
+          <div style="font-size:11.5px; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+            Rank push · 2.4K viewers &bull; ${escapeHtml(liveStreamer.ffRank || 'Grandmaster')}
+          </div>
+        </div>
+      </div>
+      <button type="button" class="slot-chip-btn" onclick="watchLiveStream('${liveStreamer.id}', 'Rank Push • 2.4K viewers')">Watch</button>
+    </div>
+  `;
+
+  const feedCards = state.posts.map((post) => {
+    const author = state.users[post.authorId] || me;
+    const isLiveVideo = post.kind === 'LIVE + VIDEO';
+    return `
+    <article class="feed-card" id="post-${post.id}">
+      <div class="feed-card-head">
+        <div class="feed-author-wrap" onclick="openFriendProfileModal('${author.id}')">
+          ${avatarHtml(author, 36)}
+          <div style="min-width:0;">
+            <div class="feed-author-name">
+              ${escapeHtml(author.name)} ${verifiedBadgeHtml(author)}
+              <span class="guild-tag-inline">&bull; ${escapeHtml(author.ffGuildName || 'Free Fire')}</span>
+            </div>
+            <div class="feed-author-sub">${escapeHtml(author.ffRank || 'Heroic')} &bull; ${escapeHtml(post.subtitle)}</div>
+          </div>
+        </div>
+        <button type="button" class="slot-chip-btn" onclick="openFreeSlotModalFromFeed('${post.id}')">FREE Slot</button>
+      </div>
+
+      <div
+        class="media-stage ${isLiveVideo ? 'live-video-stage' : ''} ${post.mediaUrl ? 'has-photo' : ''}"
+        ondblclick="doubleTapLikePost('${post.id}')"
+      >
+        ${post.mediaUrl ? `
+          <div class="media-photo-overlay">
+            <span class="badge-pill ${isLiveVideo ? 'badge-live' : ''}">${isLiveVideo ? '● LIVE + VIDEO' : escapeHtml(post.badge)}</span>
+            <span class="badge-pill">UID: ${escapeHtml(author.ffUid || '—')}</span>
+          </div>
+          <img class="post-photo" src="${post.mediaUrl}" alt="Post shared by ${escapeHtml(author.name)}" />
+        ` : `
+          <div class="media-top-row">
+            <span class="badge-pill ${isLiveVideo ? 'badge-live' : ''}">${isLiveVideo ? '● LIVE + VIDEO' : escapeHtml(post.badge)}</span>
+            <span class="badge-pill">UID: ${escapeHtml(author.ffUid || '—')}</span>
+          </div>
+          <div class="media-center-box">
+            <div class="media-headline">${escapeHtml(post.headline)}</div>
+            <div class="media-caption-hint">Double-tap card to like &bull; Tap FREE Slot for scrims</div>
+          </div>
+        `}
+        <div id="burst-${post.id}" class="heart-burst">
+          <svg width="74" height="74" viewBox="0 0 24 24" fill="#ffffff" stroke="#ffffff" stroke-width="1.5">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div class="feed-actions-row">
+        <div class="feed-actions-left">
+          <button type="button" class="action-icon-btn ${post.likedByMe ? 'liked' : ''}" onclick="toggleLikePost('${post.id}')" aria-label="Like">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="${post.likedByMe ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </button>
+          <button type="button" class="action-icon-btn" onclick="openPostCommentsModal('${post.id}')" aria-label="Comments">
+            <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+          </button>
+          <button type="button" class="action-icon-btn" onclick="sharePost('${post.id}')" aria-label="Share">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <button type="button" class="action-icon-btn ${post.savedByMe ? 'saved' : ''}" onclick="toggleSavePost('${post.id}')" aria-label="Save">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="${post.savedByMe ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2">
+            <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="feed-meta">
+        <div class="feed-likes-count">${post.likes.toLocaleString()} likes</div>
+        <div class="feed-caption-text"><strong>${escapeHtml(author.handle)}</strong> ${escapeHtml(post.caption)}</div>
+        <div class="feed-comments-link" onclick="openPostCommentsModal('${post.id}')">
+          ${post.comments.length ? `View all ${post.comments.length} comments` : 'Add a comment...'}
+        </div>
+      </div>
+    </article>
+    `;
+  }).join('');
+
+  return `
+    <div class="stories-strip">${storyCells}</div>
+    ${liveNowHtml}
+    <div>${feedCards}</div>
+  `;
+}
+
+/* =====================================================================
+6. LIVE STREAMING PREVIEW MODALS (FFGRAM GO LIVE & WATCH LIVE)
+===================================================================== */
+function openGoLiveModal() {
+  const me = currentUser();
+  openModal(`
+    <div class="modal-head">
+      <strong style="font-size:15px;">Go Live — ${escapeHtml(me.ign || me.name)}</strong>
+      <button type="button" onclick="closeModal()" style="font-size:18px;">✕</button>
+    </div>
+    <div class="form-stack">
+      <p style="font-size:12.5px; color:var(--text-secondary);">Broadcast your Free Fire gameplay or phone camera preview to your followers.</p>
+      <label class="edit-field-label">Stream Type</label>
+      <select id="liveStreamMode" class="field-input">
+        <option value="Free Fire Gameplay">Free Fire Gameplay</option>
+        <option value="Phone Camera">Phone Camera</option>
+      </select>
+      <label class="edit-field-label">Stream Title</label>
+      <input id="liveStreamTitle" type="text" class="field-input" value="Rank Push to Grandmaster 🔥 • UID ${escapeHtml(me.ffUid)}" />
+      <div class="demo-notice">
+        Live broadcast in this downloadable demo is a preview only. Real camera/gameplay streaming requires a streaming provider, server credentials, and device permissions.
+      </div>
+      <button type="button" class="btn-primary" onclick="startLivePreview()">◉ Start Live Preview</button>
+    </div>
+  `);
+}
+
+function startLivePreview() {
+  const mode = (document.getElementById('liveStreamMode')?.value || 'Free Fire Gameplay');
+  const title = (document.getElementById('liveStreamTitle')?.value || 'Free Fire Live Stream').trim();
+  const me = currentUser();
+
+  state.posts.unshift({
+    id: 'p_live_' + Date.now(),
+    authorId: me.id,
+    kind: 'LIVE + VIDEO',
+    badge: 'LIVE + VIDEO',
+    headline: title,
+    subtitle: `${mode} • Live Preview`,
+    caption: `${title} (${mode}) #vXmBooyah #FreeFireLive`,
+    likes: 1,
+    likedByMe: true,
+    savedByMe: false,
+    comments: []
+  });
+  saveState();
+  renderApp();
+
+  openModal(`
+    <div class="live-preview-cover">
+      <span class="live-pill-badge" style="margin-bottom:10px;">● LIVE PREVIEW</span>
+      <h3 style="font-size:18px; margin-bottom:4px;">${escapeHtml(mode)}</h3>
+      <p style="font-size:12.5px; opacity:0.9;">${escapeHtml(title)}</p>
+    </div>
+    <div class="demo-notice" style="margin-bottom:12px;">
+      This is a local preview card added to your feed. Real live broadcasting requires an RTMP/WebRTC provider (such as Agora or Mux) and server-side tokens.
+    </div>
+    <button type="button" class="btn-primary" style="background:var(--danger-red);" onclick="closeModal(); showToast('Live preview ended')">End Preview</button>
+  `);
+}
+
+function watchLiveStream(userId, subtitle) {
+  const streamer = state.users[userId] || currentUser();
+  openModal(`
+    <div class="modal-head">
+      <div style="display:flex; align-items:center; gap:8px;">
+        ${avatarHtml(streamer, 30)}
+        <div>
+          <div style="font-size:13px; font-weight:800;">${escapeHtml(streamer.name)} ${verifiedBadgeHtml(streamer)}</div>
+          <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(subtitle)}</div>
+        </div>
+      </div>
+      <button type="button" onclick="closeModal()" style="font-size:18px;">✕</button>
+    </div>
+    <div class="live-preview-cover">
+      <span class="live-pill-badge" style="margin-bottom:10px;">● LIVE PREVIEW</span>
+      <div style="font-size:42px; margin:6px 0;">▶</div>
+      <div style="font-size:13px; font-weight:700;">${escapeHtml(streamer.ffRank || 'Grandmaster')} &bull; UID: ${escapeHtml(streamer.ffUid || '—')}</div>
+      <p style="font-size:11.5px; opacity:0.88; margin-top:4px;">Stream preview · Video provider not connected in offline demo</p>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+      <button type="button" class="btn-secondary-outline" onclick="closeModal(); openFriendProfileModal('${streamer.id}')">Player Profile</button>
+      <button type="button" class="btn-primary" onclick="closeModal()">Close</button>
+    </div>
+  `);
+}
+
+/* =====================================================================
+7. POST CREATION, PHOTO UPLOAD, LIKES, COMMENTS & STORIES
+===================================================================== */
+let pendingPostImage = '';
+
+function openCreatePostModal() {
+  pendingPostImage = '';
+  openModal(`
+    <div class="modal-head">
+      <strong style="font-size:15px;">Create New Post</strong>
+      <button type="button" onclick="closeModal()" style="font-size:18px;">✕</button>
+    </div>
+    <form class="form-stack" onsubmit="publishNewPost(event)">
+      <label class="upload-drop">
+        📷 <strong>Choose a gameplay screenshot or photo</strong>
+        <small style="display:block; margin-top:4px;">Select an image from your device</small>
+        <input id="newPostImage" type="file" accept="image/*" onchange="previewPostImage(event)" />
+      </label>
+      <img id="newPostPreview" class="create-preview" alt="Selected post preview" />
+      <input id="newPostCaption" class="field-input" maxlength="500" placeholder="Write a caption... #vXmBooyah #FreeFire" />
+      <input id="newPostLocation" class="field-input" maxlength="80" placeholder="Map or Mode (e.g., Bermuda • Clash Squad)" />
+      <button class="btn-primary" type="submit">Share Post</button>
+      <small style="color:var(--text-muted); font-size:11px;">Images are saved locally in this browser. Connect a backend to share publicly across devices.</small>
+    </form>
+  `);
+}
+
+function previewPostImage(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  if (!file.type.startsWith('image/')) { showToast('Please choose an image file'); return; }
+  if (file.size > 12 * 1024 * 1024) { showToast('Choose an image smaller than 12 MB'); return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const max = 1200;
+      const scale = Math.min(1, max / Math.max(img.width, img.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      pendingPostImage = canvas.toDataURL('image/jpeg', 0.78);
+      const preview = document.getElementById('newPostPreview');
+      if (preview) { preview.src = pendingPostImage; preview.style.display = 'block'; }
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function publishNewPost(event) {
+  event.preventDefault();
+  const caption = (document.getElementById('newPostCaption').value || '').trim();
+  const location = (document.getElementById('newPostLocation').value || '').trim();
+  if (!pendingPostImage && !caption) { showToast('Add a photo or write a caption'); return; }
+  const me = currentUser();
+  state.posts.unshift({
+    id: 'p_' + Date.now(),
+    authorId: me.id,
+    kind: 'POST',
+    badge: '🎮 BOOYAH POST',
+    headline: caption || 'A moment from vXm Booyah',
+    subtitle: location || `${me.ffGuildName || 'Free Fire'} • Just now`,
+    caption: caption || 'Booyah! 🔥',
+    mediaUrl: pendingPostImage,
+    likes: 0,
+    likedByMe: false,
+    savedByMe: false,
+    comments: []
+  });
+  pendingPostImage = '';
+  saveState();
+  closeModal();
+  state.activeTab = 'home';
+  renderApp();
+  showToast('Your post has been shared!');
+}
+
+function openNotificationsModal() {
+  const items = [
+    { icon: '🔥', title: 'Free Fire Identity Ready', body: 'Keep your 8–12 digit UID, Level, and Rank updated on your Profile card.', time: 'Player Card' },
+    { icon: '❤️', title: 'Activity & Likes', body: 'Likes and comments on your Booyah posts appear here.', time: 'Social' },
+    { icon: '🏆', title: 'FREE Custom Scrims', body: 'Register your Core 5 squad for zero-entry rooms in your Profile tab.', time: 'Esports' }
+  ];
+  openModal(`
+    <div class="modal-head">
+      <strong style="font-size:15px;">Notifications</strong>
+      <button type="button" onclick="closeModal()" style="font-size:18px;">✕</button>
+    </div>
+    <div>${items.map((n) => `
+      <div class="social-notice">
+        <div style="font-size:24px;">${n.icon}</div>
+        <div style="flex:1;">
+          <strong>${n.title}</strong>
+          <div style="font-size:12.5px; color:var(--text-secondary);">${n.body}</div>
+          <small>${n.time}</small>
+        </div>
+      </div>`).join('')}
+    </div>
+  `);
+}
+
+function toggleLikePost(postId) {
+  const p = state.posts.find((item) => item.id === postId);
+  if (!p) return;
+  p.likedByMe = !p.likedByMe;
+  p.likes += p.likedByMe ? 1 : -1;
+  saveState();
+  renderApp();
+}
+
+function doubleTapLikePost(postId) {
+  const p = state.posts.find((item) => item.id === postId);
+  if (!p) return;
+  if (!p.likedByMe) {
+    p.likedByMe = true;
+    p.likes += 1;
+  }
+  saveState();
+  const burst = document.getElementById(`burst-${postId}`);
+  if (burst) {
+    burst.classList.add('pop');
+    setTimeout(() => burst.classList.remove('pop'), 550);
+  }
+  setTimeout(() => renderApp(), 180);
+}
+
+function toggleSavePost(postId) {
+  const p = state.posts.find((item) => item.id === postId);
+  if (!p) return;
+  p.savedByMe = !p.savedByMe;
+  saveState();
+  renderApp();
+  showToast(p.savedByMe ? 'Saved to collection' : 'Removed from saved');
+}
+
+function openPostCommentsModal(postId) {
+  const p = state.posts.find((item) => item.id === postId);
+  if (!p) return;
+  const listHtml = p.comments.length
+    ? p.comments.map((c) => `<div style="padding:7px 0; border-bottom:1px solid var(--border-light); font-size:12.5px;"><strong>${escapeHtml(c.author)}</strong> ${escapeHtml(c.text)}</div>`).join('')
+    : `<p style="font-size:12.5px; color:var(--text-muted); padding:8px 0;">No comments yet. Be the first!</p>`;
+
+  openModal(`
+    <div class="modal-head">
+      <strong style="font-size:14.5px;">Comments (${p.comments.length})</strong>
+      <button type="button" onclick="closeModal()" style="font-size:18px;">✕</button>
+    </div>
+    <div style="max-height:230px; overflow-y:auto; margin-bottom:12px;">${listHtml}</div>
+    <form style="display:flex; gap:8px;" onsubmit="submitPostComment(event, '${postId}')">
+      <input id="newCommentInput" type="text" class="field-input" placeholder="Write a comment..." required />
+      <button type="submit" class="btn-primary" style="width:76px; flex-shrink:0;">Post</button>
+    </form>
+  `);
+}
+
+function submitPostComment(event, postId) {
+  event.preventDefault();
+  const inp = document.getElementById('newCommentInput');
+  const text = (inp ? inp.value : '').trim();
+  if (!text) return;
+  const p = state.posts.find((item) => item.id === postId);
+  if (!p) return;
+  p.comments.push({ author: currentUser().name, text });
+  saveState();
+  closeModal();
+  renderApp();
+  showToast('Comment added');
+}
+
+function openStoryModal(storyId) {
+  const st = state.stories.find((item) => item.id === storyId);
+  if (!st) return;
+  st.seen = true;
+  saveState();
+  const author = state.users[st.userId] || currentUser();
+  openModal(`
+    <div class="modal-head">
+      <div style="display:flex; align-items:center; gap:8px;">
+        ${avatarHtml(author, 30)}
+        <div>
+          <div style="font-size:13px; font-weight:700;">${escapeHtml(author.name)}</div>
+          <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(st.time)} &bull; UID: ${escapeHtml(author.ffUid || '—')}</div>
+        </div>
+      </div>
+      <button type="button" onclick="closeModal()" style="font-size:18px;">✕</button>
+    </div>
+    <div class="media-stage ${st.mediaUrl ? 'has-photo' : ''}" style="border-radius:10px; margin-bottom:12px; min-height:280px;">
+      ${st.mediaUrl ? `
+        <img class="post-photo" style="max-height:400px; object-fit:contain;" src="${st.mediaUrl}" alt="Story by ${escapeHtml(author.name)}" />
+      ` : `
+        <span class="badge-pill">${escapeHtml(st.tag)}</span>
+        <div class="media-center-box"><div class="media-headline">${escapeHtml(st.title)}</div></div>
+      `}
+    </div>
+    <button type="button" class="btn-secondary-outline" onclick="closeModal(); openFriendProfileModal('${author.id}')">View Free Fire Profile</button>
+  `);
+  renderApp();
+}
+
+let pendingStoryImage = '';
+function openCreateStoryModal() {
+  pendingStoryImage = '';
+  openModal(`
+    <div class="modal-head">
+      <strong style="font-size:14.5px;">Add Story Update</strong>
+      <button type="button" onclick="closeModal()" style="font-size:18px;">✕</button>
+    </div>
+    <form class="form-stack" onsubmit="submitNewStory(event)">
+      <label class="upload-drop">
+        📸 <strong>Add a story photo</strong>
+        <small style="display:block; margin-top:4px;">Choose an image from your phone</small>
+        <input type="file" accept="image/*" onchange="previewStoryImage(event)" />
+      </label>
+      <img id="storyPreview" class="create-preview" alt="Story preview" />
+      <input id="storyTitleInp" type="text" class="field-input" placeholder="Add a story caption..." />
+      <input id="storyTagInp" type="text" class="field-input" placeholder="Tag (e.g., BOOYAH, SCRIMS, GUILD)" value="BOOYAH" />
+      <button type="submit" class="btn-primary">Share Story</button>
+    </form>
+  `);
+}
+
+function previewStoryImage(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file || !file.type.startsWith('image/')) return;
+  if (file.size > 12 * 1024 * 1024) { showToast('Choose an image smaller than 12 MB'); return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const scale = Math.min(1, 1200 / Math.max(img.width, img.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(img.width * scale);
+      canvas.height = Math.round(img.height * scale);
+      canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+      pendingStoryImage = canvas.toDataURL('image/jpeg', 0.78);
+      const preview = document.getElementById('storyPreview');
+      if (preview) { preview.src = pendingStoryImage; preview.style.display = 'block'; }
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function submitNewStory(event) {
+  event.preventDefault();
+  const title = (document.getElementById('storyTitleInp').value || '').trim();
+  const tag = ((document.getElementById('storyTagInp').value || 'BOOYAH').trim() || 'BOOYAH').toUpperCase();
+  if (!title && !pendingStoryImage) { showToast('Add a photo or story caption'); return; }
+  state.stories.unshift({
+    id: 'st_' + Date.now(),
+    userId: state.currentUserId,
+    tag,
+    title: title || 'New story',
+    mediaUrl: pendingStoryImage,
+    time: 'Just now',
+    seen: false
+  });
+  pendingStoryImage = '';
+  saveState();
+  closeModal();
+  renderApp();
+  showToast('Story published!');
+}
+
+function openFreeSlotModalFromFeed(postId) {
+  const t = state.tournaments[0];
+  if (!t) return;
+  openTournamentRegistrationModal(t.id, postId);
+}
+
+/* =====================================================================
+8. SEARCH / EXPLORE TAB & FRIEND FREE FIRE PROFILE MODAL
+===================================================================== */
+const SEARCH_FILTERS = ['Top', 'Accounts', 'Guilds', 'Weapons', 'Highlights'];
+const DISCOVER_CATEGORIES = [
+  { title: '🎯 Gameplay', sub: '1v4 Clutches & Rank Push' },
+  { title: '🏆 Esports', sub: 'FREE Custom Scrims' },
+  { title: '🧬 Characters', sub: 'Alok • Tatsuya • Orion' },
+  { title: '🔫 Weapons', sub: 'Desert Eagle • Cobra MP40' },
+  { title: '🛡️ Guilds', sub: 'Top 20-Roster Guilds' },
+  { title: '🔥 Highlights', sub: 'One-Tap Montages' }
+];
+
+function buildSearchTabHtml() {
+  const q = (state.searchQuery || '').trim().toLowerCase();
+  const pills = SEARCH_FILTERS.map((f) => `
+    <button type="button" class="filter-pill ${state.searchFilter === f ? 'active' : ''}" onclick="setSearchFilter('${f}')">${f}</button>
+  `).join('');
+
+  let bodyHtml = '';
+  if (!q && state.searchFilter === 'Top') {
+    const tiles = DISCOVER_CATEGORIES.concat(
+      state.posts.slice(0, 3).map((item) => ({ title: item.badge, sub: item.headline }))
+    ).map((tile, idx) => `
+      <div class="explore-tile" style="opacity:${idx % 2 === 0 ? '1' : '0.92'};" onclick="handleDiscoverTileClick('${escapeHtml(tile.title.replace(/^[^\w]+/, ''))}')">
+        <span>${escapeHtml(tile.title)}</span>
+        <span style="font-size:10.5px; font-weight:600; opacity:0.92;">${escapeHtml(tile.sub)}</span>
+      </div>
+    `).join('');
+    bodyHtml = `<div class="explore-grid">${tiles}</div>`;
+  } else {
+    const allUsers = Object.values(state.users);
+    const matches = allUsers
+      .map((u) => {
+        const name = String(u.name || '').toLowerCase();
+        const ign = String(u.ign || '').toLowerCase();
+        const handle = String(u.handle || '').toLowerCase();
+        const handleClean = handle.replace(/^@/, '');
+        const friendId = String(u.friendId || '').toLowerCase();
+        const ffUid = String(u.ffUid || '').toLowerCase();
+        const guild = String(u.ffGuildName || '').toLowerCase();
+        const loadout = String(u.ffLoadout || '').toLowerCase();
+
+        let score = 0;
+        if (!q) {
+          score = 1;
+        } else if (name === q || ign === q || handle === q || handleClean === q || friendId === q || ffUid === q) {
+          score = 100;
+        } else if (name.startsWith(q) || ign.startsWith(q) || handleClean.startsWith(q)) {
+          score = 70;
+        } else if (
+          name.includes(q) ||
+          ign.includes(q) ||
+          handle.includes(q) ||
+          friendId.includes(q) ||
+          ffUid.includes(q) ||
+          guild.includes(q) ||
+          loadout.includes(q)
+        ) {
+          score = 40;
+        }
+        return { user: u, score };
+      })
+      .filter((entry) => entry.score > 0)
+      .sort((a, b) => b.score - a.score);
+
+    if (matches.length === 0) {
+      bodyHtml = `<div style="padding:28px 16px; text-align:center; color:var(--text-muted); font-size:13px;">No Free Fire players or guilds found matching "<strong>${escapeHtml(state.searchQuery)}</strong>".</div>`;
+    } else {
+      bodyHtml = matches.map(({ user }) => {
+        const isFollowing = state.followingIds.includes(user.id);
+        return `
+        <div class="account-row">
+          <div class="account-row-info" onclick="openFriendProfileModal('${user.id}')">
+            ${avatarHtml(user, 44)}
+            <div style="min-width:0;">
+              <div style="font-size:13.5px; font-weight:700; display:flex; align-items:center; gap:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                ${escapeHtml(user.name)} ${verifiedBadgeHtml(user)}
+              </div>
+              <div style="font-size:11.5px; color:var(--text-muted);">
+                UID: <strong>${escapeHtml(user.ffUid || '—')}</strong> &bull; ${escapeHtml(user.ffRank || 'Heroic')} &bull; ${escapeHtml(user.ffGuildName || 'Free Fire')}
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="follow-pill-btn ${isFollowing ? 'following' : ''}"
+            onclick="toggleFollowUser('${user.id}')"
+          >
+            ${isFollowing ? 'Following' : 'Follow'}
+          </button>
+        </div>
+        `;
+      }).join('');
+    }
+  }
+
+  return `
+    <div class="search-header-box">
+      <div class="search-input-wrap">
+        <span class="search-input-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+        <input
+          id="searchTabInput"
+          type="text"
+          class="search-input"
+          placeholder="Search player, IGN, FF UID, or guild..."
+          value="${escapeHtml(state.searchQuery)}"
+          oninput="handleSearchInput(this.value)"
+        />
+        ${state.searchQuery ? `<button type="button" class="search-clear-btn" onclick="clearSearchInput()">✕</button>` : ''}
+      </div>
+      <div class="filter-pills-row">${pills}</div>
+    </div>
+    <div>${bodyHtml}</div>
+  `;
+}
+
+function handleDiscoverTileClick(label) {
+  state.searchFilter = 'Accounts';
+  saveState();
+  renderApp();
+  showToast(`Exploring ${label}`);
+}
+
+function handleSearchInput(val) {
+  state.searchQuery = val || '';
+  saveState();
+  const container = document.getElementById('tabContent');
+  if (container && state.activeTab === 'search') {
+    const inputEl = document.getElementById('searchTabInput');
+    const selStart = inputEl ? inputEl.selectionStart : null;
+    container.innerHTML = buildSearchTabHtml();
+    const refreshedInput = document.getElementById('searchTabInput');
+    if (refreshedInput && typeof selStart === 'number') {
+      refreshedInput.focus();
+      refreshedInput.setSelectionRange(selStart, selStart);
+    }
+  }
+}
+
+function clearSearchInput() {
+  state.searchQuery = '';
+  saveState();
+  renderApp();
+}
+
+function setSearchFilter(filterName) {
+  state.searchFilter = filterName;
+  saveState();
+  renderApp();
+}
+
+function toggleFollowUser(userId) {
+  if (userId === state.currentUserId) return;
+  const idx = state.followingIds.indexOf(userId);
+  if (idx >= 0) {
+    state.followingIds.splice(idx, 1);
+    if (state.users[userId] && state.users[userId].followers > 0) {
+      state.users[userId].followers -= 1;
+    }
+    showToast('Unfollowed');
+  } else {
+    state.followingIds.push(userId);
+    if (state.users[userId]) {
+      state.users[userId].followers = (state.users[userId].followers || 0) + 1;
+    }
+    showToast('Following player');
+  }
+  saveState();
+  renderApp();
+}
+
+function openFriendProfileModal(userId) {
+  if (!userId || !state.users[userId]) return;
+  if (userId === state.currentUserId) {
+    switchTab('profile');
+    return;
+  }
+  state.viewingUserId = userId;
+  state.viewingUserTab = 'posts';
+  saveState();
+  renderApp();
+}
+
+function closeFriendProfileView() {
+  state.viewingUserId = null;
+  saveState();
+  renderApp();
+}
+
+function setFriendProfileTab(tabName) {
+  state.viewingUserTab = tabName;
+  saveState();
+  renderApp();
+}
+
+function buildFriendProfileViewHtml(userId) {
+  const u = state.users[userId];
+  if (!u) return '';
+  const guild = getUserGuild(userId);
+  const userPosts = state.posts.filter((p) => p.authorId === userId);
+  const userReels = state.shorts.filter((s) => s.creatorId === userId);
+  const hostedFree = state.tournaments.filter((t) => t.hostId === userId && t.entryFee === 'FREE');
+  const isFollowing = state.followingIds.includes(userId);
+  const totalPostsCount = userPosts.length + userReels.length;
+  const activeSubTab = state.viewingUserTab || 'posts';
+
+  let tabBodyHtml = '';
+  if (activeSubTab === 'reels') {
+    tabBodyHtml = userReels.length
+      ? `<div class="profile-post-grid">${userReels.map((r) => `
+          <div class="reel-grid-tile ${r.altBg ? 'alt-reel' : ''}" onclick="openSingleReelModal('${r.id}')">
+            <span class="badge-pill" style="align-self:flex-start; font-size:9px; padding:2px 6px;">▣ REEL</span>
+            <div style="font-size:11.5px; line-height:1.25;">${escapeHtml(r.title)}</div>
+            <div class="reel-tile-views">▶ ${escapeHtml(String(r.views || '12.4K').replace(/\s*views?/i, ''))}</div>
+          </div>
+        `).join('')}</div>`
+      : `<div style="padding:32px 16px; text-align:center; color:var(--text-muted); font-size:13px;">No reels shared by ${escapeHtml(u.name)} yet.</div>`;
+  } else if (activeSubTab === 'esports') {
+    const membersPreview = guild.memberIds.slice(0, 6).map((mId) => {
+      const m = state.users[mId] || u;
+      return `
+        <div class="guild-member-item" style="cursor:pointer;" onclick="openFriendProfileModal('${m.id}')">
+          <div style="display:flex; align-items:center; gap:9px; min-width:0;">
+            ${avatarHtml(m, 32)}
+            <div style="min-width:0;">
+              <div style="font-size:12.5px; font-weight:700;">${escapeHtml(m.name)} ${mId === guild.ownerId ? '<span class="mini-badge">Leader</span>' : ''}</div>
+              <div style="font-size:11px; color:var(--text-muted);">UID: ${escapeHtml(m.ffUid || '—')} &bull; ${escapeHtml(m.ffRank || 'Heroic')}</div>
+            </div>
+          </div>
+          <span style="color:var(--text-muted); font-size:14px;">›</span>
+        </div>
+      `;
+    }).join('');
+
+    const hostedHtml = hostedFree.length
+      ? hostedFree.map((t) => `
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 10px; border-radius:8px; background:var(--bg-canvas); border:1px solid var(--border-strong); margin-top:8px;">
+            <div>
+              <div style="font-size:12.5px; font-weight:700;">${escapeHtml(t.title)} <span class="mini-badge">${escapeHtml(t.entryFee)}</span></div>
+              <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(t.map)} &bull; ${escapeHtml(t.time)} &bull; ${(t.registeredSlots || []).length}/${t.totalSlots} slots</div>
+            </div>
+            <button type="button" class="slot-chip-btn" onclick="openTournamentRegistrationModal('${t.id}')">Join FREE</button>
+          </div>
+        `).join('')
+      : `<div style="font-size:12px; color:var(--text-muted); margin-top:6px;">No active FREE tournaments hosted right now.</div>`;
+
+    tabBodyHtml = `
+      <div class="section-card">
+        <div class="section-card-head">
+          <div>
+            <div class="section-title">${escapeHtml(guild.guildName)}</div>
+            <div style="font-size:11px; color:var(--text-muted);">Free Fire Guild Roster</div>
+          </div>
+          <span class="mini-badge">${guild.memberIds.length} / 20</span>
+        </div>
+        <div class="guild-member-list">${membersPreview}</div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-card-head">
+          <div class="section-title">Hosted FREE Tournaments</div>
+          <span class="mini-badge">Zero Entry</span>
+        </div>
+        ${hostedHtml}
+      </div>
+    `;
+  } else {
+    tabBodyHtml = userPosts.length
+      ? `<div class="profile-post-grid">${userPosts.map((p) => `
+          <div class="profile-post-tile" onclick="openSinglePostModal('${p.id}')">
+            ${p.mediaUrl ? `<img src="${p.mediaUrl}" alt="Post by ${escapeHtml(u.name)}">` : escapeHtml(p.headline || p.caption)}
+          </div>
+        `).join('')}</div>`
+      : `<div style="padding:32px 16px; text-align:center; color:var(--text-muted); font-size:13px;">No posts yet.</div>`;
+  }
+
+  return `
+    <div class="friend-profile-view">
+      <div class="profile-screen-top" style="border-bottom:1px solid var(--border-light);">
+        <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+          <button type="button" onclick="closeFriendProfileView()" style="font-size:20px; padding:2px 6px;" aria-label="Back">←</button>
+          <strong style="display:flex; align-items:center; gap:5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+            ${escapeHtml(u.handle.replace(/^@/, ''))} ${verifiedBadgeHtml(u)}
+          </strong>
+        </div>
+        <div class="profile-screen-actions">
+          <button type="button" class="icon-btn" onclick="watchLiveStream('${u.id}', '${escapeHtml(u.ffRank || 'Grandmaster')} • Live Preview')" title="Watch Stream">◉</button>
+          <button type="button" class="icon-btn" onclick="copyShareLink('player-${encodeURIComponent(u.handle.replace(/^@/, ''))}')" title="Share Profile">↗</button>
+        </div>
+      </div>
+
+      <div class="profile-header-box" style="border-bottom:none; padding-bottom:6px;">
+        <div class="profile-top-row">
+          ${avatarHtml(u, 68)}
+          <div class="profile-stats-grid">
+            <div><div class="stat-num">${totalPostsCount}</div><div class="stat-lbl">Posts</div></div>
+            <div><div class="stat-num">${(u.followers || 0).toLocaleString()}</div><div class="stat-lbl">Followers</div></div>
+            <div><div class="stat-num">${u.followingCount || 110}</div><div class="stat-lbl">Following</div></div>
+          </div>
+        </div>
+
+        <div style="font-size:14px; font-weight:800;">${escapeHtml(u.name)} ${verifiedBadgeHtml(u)}</div>
+        <div style="font-size:11.5px; color:var(--text-muted); margin:2px 0 6px;">
+          IGN: <strong>${escapeHtml(u.ign || u.name)}</strong> &bull; ${escapeHtml(u.role || 'Free Fire Player')}
+        </div>
+        <p style="font-size:12.5px; color:var(--text-secondary);">${escapeHtml(u.bio || '')}</p>
+
+        <div class="friend-action-bar">
+          <button
+            type="button"
+            class="friend-follow-btn ${isFollowing ? 'following' : ''}"
+            onclick="toggleFollowUser('${u.id}')"
+          >
+            ${isFollowing ? 'Following' : 'Follow'}
+          </button>
+          <button
+            type="button"
+            class="friend-msg-btn"
+            onclick="state.viewingUserId = null; openChatWithUser('${u.id}')"
+          >
+            Message
+          </button>
+        </div>
+      </div>
+
+      <!-- Free Fire Player Identity Strip -->
+      <div class="ff-identity-card" style="margin-top:6px;">
+        <div class="ff-card-top">
+          <div class="ff-card-title">🔥 Free Fire Player Card</div>
+          <span class="mini-badge">UID: ${escapeHtml(u.ffUid || '—')}</span>
+        </div>
+        <div class="ff-stats-strip">
+          <div class="ff-stat-cell"><strong>${escapeHtml(u.ffLevel || '—')}</strong><span>Level</span></div>
+          <div class="ff-stat-cell"><strong>${escapeHtml(u.ffRank || '—')}</strong><span>Rank</span></div>
+          <div class="ff-stat-cell"><strong>${escapeHtml(u.ffGuildName || guild.guildName)}</strong><span>Guild</span></div>
+          <div class="ff-stat-cell"><strong>${escapeHtml(u.ffLoadout || 'M1887')}</strong><span>Loadout</span></div>
+        </div>
+      </div>
+
+      <!-- 3-Column Instagram Profile Tabs -->
+      <div class="profile-content-tabs">
+        <button type="button" class="${activeSubTab === 'posts' ? 'active' : ''}" onclick="setFriendProfileTab('posts')">▦ <span>POSTS (${userPosts.length})</span></button>
+        <button type="button" class="${activeSubTab === 'reels' ? 'active' : ''}" onclick="setFriendProfileTab('reels')">▣ <span>REELS (${userReels.length})</span></button>
+        <button type="button" class="${activeSubTab === 'esports' ? 'active' : ''}" onclick="setFriendProfileTab('esports')">🏆 <span>ESPORTS</span></button>
+      </div>
+
+      <div>${tabBodyHtml}</div>
+    </div>
+  `;
+}
+
+function openSinglePostModal(postId) {
+  const p = state.posts.find((item) => item.id === postId);
+  if (!p) return;
+  const author = state.users[p.authorId] || currentUser();
+  openModal(`
+    <div class="modal-head">
+      <div style="display:flex; align-items:center; gap:8px;">
+        ${avatarHtml(author, 30)}
+        <div>
+          <div style="font-size:13px; font-weight:700;">${escapeHtml(author.name)} ${verifiedBadgeHtml(author)}</div>
+          <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(p.subtitle || author.ffGuildName || '')}</div>
+        </div>
+      </div>
+      <button type="button" onclick="closeModal()" style="font-size:18px;">✕</button>
+    </div>
+    <div class="media-stage ${p.mediaUrl ? 'has-photo' : ''}" style="border-radius:8px; margin-bottom:10px;">
+      ${p.mediaUrl ? `
+        <img class="post-photo" src="${p.mediaUrl}" alt="Post" />
+      ` : `
+        <span class="badge-pill" style="align-self:flex-start;">${escapeHtml(p.badge)}</span>
+        <div class="media-center-box"><div class="media-headline">${escapeHtml(p.headline)}</div></div>
+      `}
+    </div>
+    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+      <div style="display:flex; gap:12px;">
+        <button type="button" style="font-weight:700; color:${p.likedByMe ? 'var(--danger-red)' : 'var(--text-primary)'};" onclick="toggleLikePost('${p.id}'); openSinglePostModal('${p.id}')">
+          ${p.likedByMe ? '♥' : '♡'} ${p.likes.toLocaleString()}
+        </button>
+        <button type="button" style="font-weight:700;" onclick="openPostCommentsModal('${p.id}')">
+          💬 ${p.comments.length}
+        </button>
+      </div>
+      <button type="button" style="font-size:12px; font-weight:700; color:var(--accent-blue);" onclick="sharePost('${p.id}')">Share ↗</button>
+    </div>
+    <p style="font-size:12.5px; color:var(--text-primary);"><strong>${escapeHtml(author.handle)}</strong> ${escapeHtml(p.caption)}</p>
+  `);
+}
+
+function openSingleReelModal(shortId) {
+  const sh = state.shorts.find((item) => item.id === shortId);
+  if (!sh) return;
+  const creator = state.users[sh.creatorId] || currentUser();
+  openModal(`
+    <div class="modal-head">
+      <div style="display:flex; align-items:center; gap:8px;">
+        ${avatarHtml(creator, 30)}
+        <div>
+          <div style="font-size:13px; font-weight:700;">${escapeHtml(creator.handle)}</div>
+          <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(sh.views)} views &bull; ${escapeHtml(creator.ffRank || 'Heroic')}</div>
+        </div>
+      </div>
+      <button type="button" onclick="closeModal()" style="font-size:18px;">✕</button>
+    </div>
+    <div style="border-radius:10px; padding:32px 16px; min-height:260px; display:flex; flex-direction:column; justify-content:space-between; color:#ffffff; margin-bottom:12px; background:${sh.altBg ? 'linear-gradient(160deg, #1e1b4b 0%, #701a75 50%, #111827 100%)' : 'linear-gradient(160deg, #18181b 0%, #3f3f46 48%, #18181b 100%)'};">
+      <span class="badge-pill" style="align-self:flex-start;">▣ FREE FIRE REEL</span>
+      <div style="text-align:center; font-size:44px;">▶</div>
+      <div>
+        <div style="font-size:15px; font-weight:800; margin-bottom:4px;">${escapeHtml(sh.title)}</div>
+        <div style="font-size:11.5px; opacity:0.88;">${escapeHtml(sh.tag)}</div>
+      </div>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+      <button type="button" class="btn-secondary-outline" onclick="toggleLikeShort('${sh.id}'); openSingleReelModal('${sh.id}')">
+        ${sh.likedByMe ? '♥ Liked' : '♡ Like'} (${sh.likes})
+      </button>
+      <button type="button" class="btn-primary" onclick="closeModal(); switchTab('shorts')">Open in Reels Feed</button>
+    </div>
+  `);
+}
+
+/* =====================================================================
+9. SHORTS / REELS TAB (VERTICAL SNAP SCROLL + CREATE REEL)
+===================================================================== */
+function buildShortsTabHtml() {
+  return `
+    <div class="shorts-scroller">
+      ${state.shorts.map((sh) => {
+        const creator = state.users[sh.creatorId] || currentUser();
+        return `
+        <div class="short-slide ${sh.altBg ? 'alt-clip' : ''}">
+          <div class="short-right-rail">
+            <button type="button" class="short-rail-btn" onclick="openCreateReelModal()" title="Create Reel">
+              <span style="width:32px; height:32px; border-radius:50%; background:var(--accent-blue); display:flex; align-items:center; justify-content:center; font-size:18px;">＋</span>
+              <span>Create</span>
+            </button>
+
+            <button type="button" class="short-rail-btn" onclick="toggleLikeShort('${sh.id}')">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="${sh.likedByMe ? '#ed4956' : 'none'}" stroke="${sh.likedByMe ? '#ed4956' : '#ffffff'}" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+              <span>${sh.likes}</span>
+            </button>
+
+            <button type="button" class="short-rail-btn" onclick="openShortCommentsModal('${sh.id}')">
+              <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              <span>${sh.comments.length}</span>
+            </button>
+
+            <button type="button" class="short-rail-btn" onclick="shareShort('${sh.id}')">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2">
+                <line x1="22" y1="2" x2="11" y2="13"></line>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+              </svg>
+              <span>Share</span>
+            </button>
+          </div>
+
+          <div class="short-bottom-meta">
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:8px; cursor:pointer;" onclick="openFriendProfileModal('${creator.id}')">
+              ${avatarHtml(creator, 34)}
+              <div>
+                <div style="font-size:13px; font-weight:800;">${escapeHtml(creator.handle)} &bull; ${escapeHtml(creator.ffRank || 'Heroic')}</div>
+                <div style="font-size:11px; opacity:0.82;">${escapeHtml(sh.views)}</div>
+              </div>
+            </div>
+            <div style="font-size:15px; font-weight:800; margin-bottom:4px;">${escapeHtml(sh.title)}</div>
+            <div style="font-size:12px; opacity:0.9;">${escapeHtml(sh.tag)}</div>
+          </div>
+        </div>
+        `;
+      }).join('')}
+    </div>
+  `;
+}
+
+function openCreateReelModal() {
+  openModal(`
+    <div class="modal-head">
+      <strong style="font-size:14.5px;">Create a Free Fire Reel</strong>
+      <button type="button" onclick="closeModal()" style="font-size:18px;">✕</button>
+    </div>
+    <form class="form-stack" onsubmit="submitNewReel(event)">
+      <input id="newReelTitle" type="text" class="field-input" placeholder="Reel caption (e.g., M1887 One-Tap Squad Wipe 🔥)" required />
+      <input id="newReelTags" type="text" class="field-input" value="#FreeFireReels #vXmBooyah" placeholder="Hashtags" />
+      <button type="submit" class="btn-primary">Publish Reel</button>
+    </form>
+  `);
+}
+
+function submitNewReel(event) {
+  event.preventDefault();
+  const title = (document.getElementById('newReelTitle').value || '').trim();
+  const tag = (document.getElementById('newReelTags').value || '#vXmBooyah').trim();
+  if (!title) return;
+  state.shorts.unshift({
+    id: 'sh_' + Date.now(),
+    creatorId: state.currentUserId,
+    altBg: state.shorts.length % 2 === 1,
+    title,
+    tag,
+    views: '1 view • Just now',
+    likes: 1,
+    likedByMe: true,
+    comments: []
+  });
+  saveState();
+  closeModal();
+  state.activeTab = 'shorts';
+  renderApp();
+  showToast('Reel published!');
+}
+
+function toggleLikeShort(shortId) {
+  const sh = state.shorts.find((item) => item.id === shortId);
+  if (!sh) return;
+  sh.likedByMe = !sh.likedByMe;
+  sh.likes += sh.likedByMe ? 1 : -1;
+  saveState();
+  renderApp();
+}
+
+function openShortCommentsModal(shortId) {
+  const sh = state.shorts.find((item) => item.id === shortId);
+  if (!sh) return;
+  const rows = sh.comments.length
+    ? sh.comments.map((c) => `<div style="padding:7px 0; border-bottom:1px solid var(--border-light); font-size:12.5px;"><strong>${escapeHtml(c.author)}</strong> ${escapeHtml(c.text)}</div>`).join('')
+    : `<p style="font-size:12.5px; color:var(--text-muted); padding:8px 0;">No comments yet.</p>`;
+
+  openModal(`
+    <div class="modal-head">
+      <strong style="font-size:14.5px;">Reel Comments (${sh.comments.length})</strong>
+      <button type="button" onclick="closeModal()" style="font-size:18px;">✕</button>
+    </div>
+    <div style="max-height:220px; overflow-y:auto; margin-bottom:12px;">${rows}</div>
+    <form style="display:flex; gap:8px;" onsubmit="submitShortComment(event, '${shortId}')">
+      <input id="shortCommentInp" type="text" class="field-input" placeholder="Comment on reel..." required />
+      <button type="submit" class="btn-primary" style="width:76px; flex-shrink:0;">Post</button>
+    </form>
+  `);
+}
+
+function submitShortComment(event, shortId) {
+  event.preventDefault();
+  const text = (document.getElementById('shortCommentInp').value || '').trim();
+  if (!text) return;
+  const sh = state.shorts.find((item) => item.id === shortId);
+  if (!sh) return;
+  sh.comments.push({ author: currentUser().name, text });
+  saveState();
+  closeModal();
+  renderApp();
+  showToast('Comment posted');
+}
+
+/* =====================================================================
+10. CHAT / DM TAB
+===================================================================== */
+function buildChatTabHtml() {
+  const me = currentUser();
+  if (!state.chats[me.id]) {
+    state.chats[me.id] = {};
+  }
+  const myChats = state.chats[me.id];
+
+  if (state.activeChatUserId && state.users[state.activeChatUserId]) {
+    const partner = state.users[state.activeChatUserId];
+    if (!myChats[partner.id]) {
+      myChats[partner.id] = { unread: false, request: false, messages: [] };
+    }
+    myChats[partner.id].unread = false;
+    saveState();
+    updateNavActiveState();
+
+    const msgsHtml = myChats[partner.id].messages.length
+      ? myChats[partner.id].messages.map((m) => `
+        <div class="msg-bubble ${m.from === 'me' ? 'outgoing' : 'incoming'}">${escapeHtml(m.text)}</div>
+      `).join('')
+      : `<div style="text-align:center; font-size:12px; color:var(--text-muted); margin-top:24px;">Say hi to ${escapeHtml(partner.name)} (${escapeHtml(partner.handle)})!</div>`;
+
+    return `
+      <div class="thread-view">
+        <div class="thread-top-bar">
+          <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+            <button type="button" onclick="closeChatThread()" style="font-size:18px; padding:4px 6px;">←</button>
+            <div style="display:flex; align-items:center; gap:8px; cursor:pointer; min-width:0;" onclick="openFriendProfileModal('${partner.id}')">
+              ${avatarHtml(partner, 34)}
+              <div style="min-width:0;">
+                <div style="font-size:13.5px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(partner.name)}</div>
+                <div style="font-size:11px; color:var(--text-muted);">UID: ${escapeHtml(partner.ffUid || '—')} &bull; ${escapeHtml(partner.ffRank || 'Heroic')}</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button type="button" class="icon-btn" title="Voice Call" onclick="startCallModal('${partner.id}', 'Voice')">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </button>
+            <button type="button" class="icon-btn" title="Video Call" onclick="startCallModal('${partner.id}', 'Video')">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+              </svg>
+            </button>
+            <button type="button" class="icon-btn" title="FREE Tournament Slot" onclick="openTournamentRegistrationModal(state.tournaments[0].id)">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="thread-messages" id="threadMessagesBox">${msgsHtml}</div>
+
+        <form class="thread-composer" onsubmit="sendChatMessage(event, '${partner.id}')">
+          <input id="chatMessageInput" type="text" class="field-input" placeholder="Message ${escapeHtml(partner.name)}..." required />
+          <button type="submit" style="font-size:13px; font-weight:800; color:var(--accent-blue); padding:0 8px;">Send</button>
+        </form>
+      </div>
+    `;
+  }
+
+  const otherUsers = Object.values(state.users).filter((u) => u.id !== me.id);
+  const notesHtml = [
+    `
+    <div class="note-cell" onclick="openEditNoteModal()">
+      <div class="note-bubble">${escapeHtml(me.noteText || 'Share a note')}</div>
+      ${avatarHtml(me, 48)}
+      <span class="story-label">Your note</span>
+    </div>
+    `,
+    ...otherUsers.map((u) => `
+    <div class="note-cell" onclick="openChatWithUser('${u.id}')">
+      <div class="note-bubble">${escapeHtml(u.noteText || 'Online')}</div>
+      ${avatarHtml(u, 48)}
+      <span class="story-label">${escapeHtml(u.name.split('_')[0].split(' ')[0])}</span>
+    </div>
+    `)
+  ].join('');
+
+  const isRequests = state.chatSubTab === 'Requests';
+  const threadRows = otherUsers
+    .filter((u) => {
+      const entry = myChats[u.id];
+      return isRequests ? Boolean(entry && entry.request) : !(entry && entry.request);
+    })
+    .map((u) => {
+      const entry = myChats[u.id] || { unread: false, messages: [] };
+      const lastMsg = entry.messages.length ? entry.messages[entry.messages.length - 1].text : `Tap to chat with ${u.handle}`;
+      return `
+      <div class="dm-row" onclick="openChatWithUser('${u.id}')">
+        <div style="display:flex; align-items:center; gap:11px; min-width:0; flex:1;">
+          ${avatarHtml(u, 46)}
+          <div style="min-width:0;">
+            <div style="font-size:13.5px; font-weight:${entry.unread ? '800' : '600'};">${escapeHtml(u.name)}</div>
+            <div style="font-size:12px; color:${entry.unread ? 'var(--text-primary)' : 'var(--text-muted)'}; font-weight:${entry.unread ? '600' : '400'}; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(lastMsg)}</div>
+          </div>
+        </div>
+        ${entry.unread ? `<span class="unread-dot"></span>` : ''}
+      </div>
+      `;
+    }).join('');
+
+  return `
+    <div class="inbox-heading">
+      <div><strong>${escapeHtml(me.handle)}</strong><span>Messages</span></div>
+      <button type="button" class="icon-btn" onclick="openNewMessagePicker()" aria-label="New message">＋</button>
+    </div>
+    <div class="dm-search-wrap">
+      <span>⌕</span>
+      <input class="search-input" id="dmSearchInput" placeholder="Search conversations" value="${escapeHtml(state.chatSearch || '')}" oninput="filterDmRows(this.value)" />
+    </div>
+    <div class="notes-strip">${notesHtml}</div>
+    <div class="inbox-tabs-bar">
+      <div class="inbox-sub-toggle">
+        <button type="button" class="inbox-sub-btn ${!isRequests ? 'active' : ''}" onclick="setChatSubTab('Primary')">Primary</button>
+        <button type="button" class="inbox-sub-btn ${isRequests ? 'active' : ''}" onclick="setChatSubTab('Requests')">Requests</button>
+      </div>
+      <span class="mini-badge">UID: ${escapeHtml(me.ffUid || '—')}</span>
+    </div>
+    <div>${threadRows || `<div style="padding:24px; text-align:center; color:var(--text-muted); font-size:12.5px;">No ${state.chatSubTab.toLowerCase()} messages.</div>`}</div>
+  `;
+}
+
+function setChatSubTab(sub) {
+  state.chatSubTab = sub;
+  saveState();
+  renderApp();
+}
+
+function openChatWithUser(userId) {
+  if (!state.users[userId]) return;
+  state.activeTab = 'chat';
+  state.activeChatUserId = userId;
+  if (!state.chats[state.currentUserId]) state.chats[state.currentUserId] = {};
+  if (!state.chats[state.currentUserId][userId]) {
+    state.chats[state.currentUserId][userId] = { unread: false, request: false, messages: [] };
+  }
+  state.chats[state.currentUserId][userId].unread = false;
+  saveState();
+  renderApp();
+}
+
+function closeChatThread() {
+  state.activeChatUserId = null;
+  saveState();
+  renderApp();
+}
+
+function sendChatMessage(event, partnerId) {
+  event.preventDefault();
+  const inp = document.getElementById('chatMessageInput');
+  const text = (inp ? inp.value : '').trim();
+  if (!text) return;
+  if (!state.chats[state.currentUserId]) state.chats[state.currentUserId] = {};
+  if (!state.chats[state.currentUserId][partnerId]) {
+    state.chats[state.currentUserId][partnerId] = { unread: false, request: false, messages: [] };
+  }
+  state.chats[state.currentUserId][partnerId].messages.push({ from: 'me', text });
+  saveState();
+  renderApp();
+  const box = document.getElementById('threadMessagesBox');
+  if (box) box.scrollTop = box.scrollHeight;
+}
+
+function startCallModal(partnerId, callType) {
+  const partner = state.users[partnerId];
+  if (!partner) return;
+  openModal(`
+    <div style="text-align:center; padding:12px 6px;">
+      <div style="display:flex; justify-content:center; margin-bottom:10px;">
+        ${avatarHtml(partner, 64)}
+      </div>
+      <div style="font-size:16px; font-weight:800;">${callType} Call with ${escapeHtml(partner.name)}</div>
+      <div style="font-size:12px; color:var(--text-muted); margin:4px 0 16px;">${escapeHtml(partner.handle)} &bull; Calling...</div>
+      <button type="button" class="btn-primary" style="background:var(--danger-red);" onclick="closeModal(); showToast('${callType} call ended')">End Call</button>
+    </div>
+  `);
+}
+
+function openEditNoteModal() {
+  const me = currentUser();
+  openModal(`
+    <div class="modal-head">
+      <strong style="font-size:14.5px;">Update Your Note</strong>
+      <button type="button" onclick="closeModal()" style="font-size:18px;">✕</button>
+    </div>
+    <form class="form-stack" onsubmit="saveNoteText(event)">
+      <input id="noteTextInput" type="text" class="field-input" maxlength="45" value="${escapeHtml(me.noteText || '')}" placeholder="What's on your mind?" required />
+      <button type="submit" class="btn-primary">Save Note</button>
+    </form>
+  `);
+}
+
+function saveNoteText(event) {
+  event.preventDefault();
+  const val = (document.getElementById('noteTextInput').value || '').trim();
+  if (!val) return;
+  currentUser().noteText = val;
+  saveState();
+  closeModal();
+  renderApp();
+  showToast('Note updated');
+}
+
+function filterDmRows(value) {
+  state.chatSearch = value || '';
+  const q = state.chatSearch.toLowerCase();
+  document.querySelectorAll('.dm-row').forEach((row) => {
+    row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+
+function openNewMessagePicker() {
+  const me = currentUser();
+  const users = Object.values(state.users).filter((u) => u.id !== me.id);
+  openModal(`
+    <div class="modal-head">
+      <strong>New Message</strong>
+      <button type="button" onclick="closeModal()">✕</button>
+    </div>
+    ${users.map((u) => `
+      <button type="button" class="new-message-user" onclick="closeModal(); openChatWithUser('${u.id}')">
+        ${avatarHtml(u, 40)}
+        <span><b>${escapeHtml(u.name)}</b><small>${escapeHtml(u.handle)} &bull; UID: ${escapeHtml(u.ffUid || '—')}</small></span>
+      </button>`).join('')}
+  `);
+}
+
+/* =====================================================================
+11. PROFILE TAB (FREE FIRE IDENTITY CARD + GRID + GUILD 20 + TOURNAMENTS)
+===================================================================== */
+function buildProfileTabHtml() {
+  const me = currentUser();
+  const guild = getUserGuild(me.id);
+  const isGuildOwner = guild.ownerId === me.id;
+  const myPosts = state.posts.filter((p) => p.authorId === me.id);
+  const myReels = state.shorts.filter((s) => s.creatorId === me.id);
+  const savedPosts = state.posts.filter((p) => p.savedByMe);
+
+  let gridTilesHtml = '';
+  if (state.profileContentTab === 'reels') {
+    gridTilesHtml = myReels.length
+      ? myReels.map((r) => `
+          <div class="reel-grid-tile ${r.altBg ? 'alt-reel' : ''}" onclick="openSingleReelModal('${r.id}')">
+            <span class="badge-pill" style="align-self:flex-start; font-size:9px; padding:2px 6px;">▣ REEL</span>
+            <div style="font-size:11.5px; line-height:1.25;">${escapeHtml(r.title)}</div>
+            <div class="reel-tile-views">▶ ${escapeHtml(String(r.views || '1').replace(/\s*views?/i, ''))}</div>
+          </div>
+        `).join('')
+      : `<div style="grid-column:1/-1; padding:24px; text-align:center; color:var(--text-muted); font-size:12.5px;">No reels yet. Tap Shorts to create one!</div>`;
+  } else if (state.profileContentTab === 'saved') {
+    gridTilesHtml = savedPosts.length
+      ? savedPosts.map((p) => `<div class="profile-post-tile" onclick="openSinglePostModal('${p.id}')">${p.mediaUrl ? `<img src="${p.mediaUrl}" alt="Saved post">` : escapeHtml(p.headline)}</div>`).join('')
+      : `<div style="grid-column:1/-1; padding:24px; text-align:center; color:var(--text-muted); font-size:12.5px;">No saved posts yet. Bookmark posts on Home to save them here.</div>`;
+  } else {
+    gridTilesHtml = myPosts.length
+      ? myPosts.map((p) => `<div class="profile-post-tile" onclick="openSinglePostModal('${p.id}')">${p.mediaUrl ? `<img src="${p.mediaUrl}" alt="Your post">` : escapeHtml(p.caption || p.headline)}</div>`).join('')
+      : `<div style="grid-column:1/-1; padding:24px; text-align:center; color:var(--text-muted); font-size:12.5px;">No posts yet. Tap + at the top to share your first Booyah!</div>`;
+  }
+
+  const myRegisteredEntries = [];
+  state.tournaments.forEach((t) => {
+    (t.registeredSlots || []).forEach((slot) => {
+      if (slot.registeredByUserId === me.id) {
+        myRegisteredEntries.push({ tournament: t, slot });
+      }
+    });
+  });
+
+  const guildMembersHtml = guild.memberIds.map((mId, idx) => {
+    const member = state.users[mId] || me;
+    const isCore5 = idx < 5;
+    const canRemove = isGuildOwner && mId !== me.id;
+    return `
+      <div class="guild-member-item">
+        <div style="display:flex; align-items:center; gap:9px; min-width:0; cursor:pointer;" onclick="openFriendProfileModal('${member.id}')">
+          ${avatarHtml(member, 34)}
+          <div style="min-width:0;">
+            <div style="font-size:12.5px; font-weight:700; display:flex; align-items:center; gap:5px;">
+              <span>${escapeHtml(member.name)}</span>
+              <span class="mini-badge">${isCore5 ? 'Core 5' : 'Roster'}</span>
+              ${mId === guild.ownerId ? `<span class="mini-badge" style="color:var(--accent-purple);">Owner</span>` : ''}
+            </div>
+            <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(member.handle)} &bull; UID: ${escapeHtml(member.ffUid)} &bull; ${escapeHtml(member.ffRank || 'Heroic')}</div>
+          </div>
+        </div>
+        ${canRemove ? `<button type="button" class="remove-member-btn" onclick="removeGuildMember('${mId}')">Remove</button>` : ''}
+      </div>
+    `;
+  }).join('');
+
+  const registeredSlotsHtml = myRegisteredEntries.length
+    ? `
+      <div class="registered-slot-box">
+        <div style="font-weight:800; font-size:12.5px; margin-bottom:6px;">Registered Tournament Slot(s) (${myRegisteredEntries.length})</div>
+        ${myRegisteredEntries.map(({ tournament, slot }) => `
+          <div style="padding:7px 8px; border-radius:8px; background:#ffffff; border:1px solid #b9e6cc; margin-top:6px; color:#262626;">
+            <div style="font-weight:800; font-size:12px;">${escapeHtml(tournament.title)} — Slot #${slot.slotNumber}</div>
+            <div style="font-size:11px; color:var(--text-secondary);">Guild: ${escapeHtml(slot.guildName)} &bull; ${slot.players.length} players &bull; Room ID: <strong>${escapeHtml(tournament.roomId)}</strong> &bull; Pass: <strong>${escapeHtml(tournament.roomPass)}</strong></div>
+          </div>
+        `).join('')}
+      </div>
+    `
+    : '';
+
+  const availableTournamentsHtml = state.tournaments.map((t) => {
+    const alreadyReg = (t.registeredSlots || []).some((s) => s.registeredByUserId === me.id);
+    return `
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:9px 10px; border-radius:var(--radius-md); background:var(--bg-canvas); border:1px solid var(--border-strong); margin-top:8px;">
+        <div>
+          <div style="font-size:12.5px; font-weight:700;">${escapeHtml(t.title)} <span class="mini-badge">${escapeHtml(t.entryFee)}</span></div>
+          <div style="font-size:11px; color:var(--text-muted);">${escapeHtml(t.map)} &bull; ${escapeHtml(t.time)} &bull; ${(t.registeredSlots || []).length}/${t.totalSlots} slots</div>
+        </div>
+        <button type="button" class="slot-chip-btn" onclick="openTournamentRegistrationModal('${t.id}')">
+          ${alreadyReg ? 'View Slot' : 'Register Slot'}
+        </button>
+      </div>
+    `;
+  }).join('');
+
+  return `
+    <div class="profile-screen-top">
+      <strong>${escapeHtml(me.handle.replace(/^@/, ''))}</strong>
+      <div class="profile-screen-actions">
+        <button type="button" class="icon-btn" onclick="openCreatePostModal()" title="Create">＋</button>
+        <button type="button" class="icon-btn" onclick="openProfileMenu()" title="Menu" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="profile-header-box">
+      <div class="profile-top-row">
+        ${avatarHtml(me, 70)}
+        <div class="profile-stats-grid">
+          <div><div class="stat-num">${myPosts.length + myReels.length}</div><div class="stat-lbl">Posts</div></div>
+          <div><div class="stat-num">${(me.followers || 0).toLocaleString()}</div><div class="stat-lbl">Followers</div></div>
+          <div><div class="stat-num">${(state.followingIds || []).length}</div><div class="stat-lbl">Following</div></div>
+        </div>
+      </div>
+
+      <div style="font-size:14px; font-weight:800;">${escapeHtml(me.name)} ${verifiedBadgeHtml(me)}</div>
+      <div style="font-size:11.5px; color:var(--text-muted); margin:2px 0 6px;">
+        IGN: <strong>${escapeHtml(me.ign || me.name)}</strong> &bull; Friend ID: <strong>${escapeHtml(me.friendId)}</strong>
+      </div>
+      <p style="font-size:12.5px; color:var(--text-secondary);">${escapeHtml(me.bio)}</p>
+
+      <div class="profile-btn-row">
+        <button type="button" class="profile-action-btn" onclick="openEditProfileModal()">Edit profile</button>
+        <button type="button" class="profile-action-btn" onclick="openLinkFreeFireModal()">Link / Edit FF ID</button>
+        <button type="button" class="profile-action-btn" onclick="openShareProfile()" title="Share profile">↗</button>
+      </div>
+    </div>
+
+    <!-- Dedicated Free Fire Player Identity Card -->
+    <div class="ff-identity-card">
+      <div class="ff-card-top">
+        <div class="ff-card-title">🔥 Free Fire Identity &bull; UID: ${escapeHtml(me.ffUid || 'Not linked')}</div>
+        <button type="button" style="font-size:11.5px; font-weight:700; color:var(--accent-blue);" onclick="openLinkFreeFireModal()">Update</button>
+      </div>
+      <div class="ff-stats-strip">
+        <div class="ff-stat-cell"><strong>${escapeHtml(me.ffLevel || '—')}</strong><span>Level</span></div>
+        <div class="ff-stat-cell"><strong>${escapeHtml(me.ffRank || '—')}</strong><span>Rank</span></div>
+        <div class="ff-stat-cell"><strong>${escapeHtml(me.ffGuildName || guild.guildName)}</strong><span>Guild</span></div>
+        <div class="ff-stat-cell"><strong>${escapeHtml(me.ffLoadout || 'M1887 / MP40')}</strong><span>Loadout</span></div>
+      </div>
+      <div class="ff-disclaimer-note">
+        Player UID, Level, Rank, and Guild shown above are self-entered in this demo. Automatic live sync requires an official Garena integration.
+      </div>
+    </div>
+
+    <!-- 3-Column Instagram Grid Tabs -->
+    <div class="profile-content-tabs">
+      <button type="button" class="${state.profileContentTab === 'posts' ? 'active' : ''}" onclick="setProfileContentTab('posts')">▦ <span>POSTS</span></button>
+      <button type="button" class="${state.profileContentTab === 'reels' ? 'active' : ''}" onclick="setProfileContentTab('reels')">▣ <span>REELS</span></button>
+      <button type="button" class="${state.profileContentTab === 'saved' ? 'active' : ''}" onclick="setProfileContentTab('saved')">▤ <span>SAVED</span></button>
+    </div>
+    <div class="profile-post-grid">${gridTilesHtml}</div>
+
+    <!-- Free Fire Guild Section (Up to 20 Players) -->
+    <div class="section-card">
+      <div class="section-card-head">
+        <div>
+          <div class="section-title">${escapeHtml(guild.guildName)}</div>
+          <div style="font-size:11px; color:var(--text-muted);">Core 5 priority + up to 20 guild members &bull; ${isGuildOwner ? 'Owner controls active' : 'View only'}</div>
+        </div>
+        <span class="mini-badge">${guild.memberIds.length} / 20</span>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:6px;">
+        ${isGuildOwner ? `<button type="button" class="demo-pill" onclick="openRenameGuildModal()">Rename Guild</button>` : ''}
+        ${guild.memberIds.length < 20 ? `<button type="button" class="demo-pill" onclick="openAddGuildMemberModal()">+ Add Player</button>` : ''}
+        <button type="button" class="demo-pill" onclick="autoFillCore5Guild()">Auto-Fill Core 5</button>
+      </div>
+
+      <div class="guild-member-list">${guildMembersHtml}</div>
+    </div>
+
+    <!-- FREE Tournament Section -->
+    <div class="section-card">
+      <div class="section-card-head">
+        <div>
+          <div class="section-title">FREE Tournaments</div>
+          <div style="font-size:11px; color:var(--text-muted);">Create a FREE slot or register your guild squad</div>
+        </div>
+        <button type="button" class="slot-chip-btn" onclick="openCreateTournamentSlotModal()">+ Create Slot</button>
+      </div>
+
+      ${availableTournamentsHtml}
+      ${registeredSlotsHtml}
+    </div>
+  `;
+}
+
+function setProfileContentTab(tab) {
+  state.profileContentTab = tab;
+  saveState();
+  renderApp();
+}
+
+/* =====================================================================
+12. LINK / EDIT FREE FIRE IDENTITY MODAL (8–12 DIGIT UID VALIDATION)
+===================================================================== */
+function openLinkFreeFireModal() {
+  const me = currentUser();
+  openModal(`
+    <div class="modal-head">
+      <strong style="font-size:15px;">Link / Edit Free Fire Identity</strong>
+      <button type="button" onclick="closeModal()" style="font-size:18px;">✕</button>
+    </div>
+    <form class="form-stack" onsubmit="saveFreeFireIdentity(event)" novalidate>
+      <label class="edit-field-label">Free Fire UID (8–12 digits)</label>
+      <input id="ffEditUid" type="text" inputmode="numeric" maxlength="12" class="field-input" value="${escapeHtml(me.ffUid || '')}" placeholder="Enter 8–12 digit UID" />
+
+      <label class="edit-field-label">In-Game Name (IGN)</label>
+      <input id="ffEditIgn" type="text" class="field-input" value="${escapeHtml(me.ign || me.name)}" placeholder="Your Free Fire IGN" />
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <div>
+          <label class="edit-field-label" style="display:block; margin-bottom:4px;">Level</label>
+          <input id="ffEditLevel" type="text" class="field-input" value="${escapeHtml(me.ffLevel || 'Lv. 68')}" placeholder="e.g., Lv. 68" />
+        </div>
+        <div>
+          <label class="edit-field-label" style="display:block; margin-bottom:4px;">BR / CS Rank</label>
+          <input id="ffEditRank" type="text" class="field-input" value="${escapeHtml(me.ffRank || 'Heroic')}" placeholder="e.g., Grandmaster" />
+        </div>
+      </div>
+
+      <label class="edit-field-label">Guild Name</label>
+      <input id="ffEditGuild" type="text" class="field-input" value="${escapeHtml(me.ffGuildName || '')}" placeholder="Your Free Fire Guild" />
+
+      <label class="edit-field-label">Favorite Weapons / Loadout</label>
+      <input id="ffEditLoadout" type="text" class="field-input" value="${escapeHtml(me.ffLoadout || 'M1887 / MP40')}" placeholder="e.g., Desert Eagle / MP40" />
+
+      <div class="demo-notice">
+        This demo saves the Free Fire UID and stats you enter locally, and cannot retrieve live verified data from Garena servers without an authorized integration.
+      </div>
+      <div id="ffIdentityError" class="error-alert hidden-view" role="alert"></div>
+      <button type="submit" class="btn-primary">Save Free Fire Details</button>
+    </form>
+  `);
+}
+
+function saveFreeFireIdentity(event) {
+  event.preventDefault();
+  const uidVal = (document.getElementById('ffEditUid').value || '').trim();
+  const ignVal = (document.getElementById('ffEditIgn').value || '').trim();
+  const levelVal = (document.getElementById('ffEditLevel').value || '').trim();
+  const rankVal = (document.getElementById('ffEditRank').value || '').trim();
+  const guildVal = (document.getElementById('ffEditGuild').value || '').trim();
+  const loadoutVal = (document.getElementById('ffEditLoadout').value || '').trim();
+  const errBox = document.getElementById('ffIdentityError');
+
+  if (!/^\d{8,12}$/.test(uidVal)) {
+    if (errBox) {
+      errBox.textContent = 'Please enter a valid 8–12 digit Free Fire UID.';
+      errBox.classList.remove('hidden-view');
+    }
+    return;
+  }
+
+  const me = currentUser();
+  me.ffUid = uidVal;
+  me.ign = ignVal || me.ign || me.name;
+  me.ffLevel = levelVal || 'Lv. 60';
+  me.ffRank = rankVal || 'Heroic';
+  if (guildVal) {
+    me.ffGuildName = guildVal;
+    const g = getUserGuild(me.id);
+    if (g.ownerId === me.id) g.guildName = guildVal;
+  }
+  me.ffLoadout = loadoutVal || 'M1887 / MP40';
+
+  saveState();
+  closeModal();
+  renderApp();
+  showToast('Free Fire player identity updated!');
+}
+
+/* =====================================================================
+13. EDIT PROFILE, GUILD CONTROLS & FREE TOURNAMENT MODALS
+===================================================================== */
+function openEditProfileModal() {
+  const me = currentUser();
+  openModal(`
+    <div class="modal-head">
+      <strong style="font-size:14.5px;">Edit Profile</strong>
+      <button type="button" onclick="closeModal()" style="font-size:18px;">✕</button>
+    </div>
+    <form class="form-stack" onsubmit="saveProfileEdits(event)" novalidate>
+      <div class="edit-avatar-row">
+        ${avatarHtml(me, 64)}
+        <div>
+          <strong>${escapeHtml(me.name)}</strong>
+          <label for="editProfileAvatar">Change profile photo</label>
+          <input id="editProfileAvatar" type="file" accept="image/*" onchange="previewProfileAvatar(event)" />
+        </div>
+      </div>
+      <label class="edit-field-label">Display Name</label>
+      <input id="editProfileName" type="text" class="field-input" value="${escapeHtml(me.name)}" placeholder="Name" oninput="clearEditProfileErr()" />
+      <label class="edit-field-label">Username</label>
+      <input id="editProfileHandle" type="text" class="field-input" value="${escapeHtml((me.handle || '').replace(/^@/, ''))}" placeholder="Username" />
+      <label class="edit-field-label">Bio</label>
+      <textarea id="editProfileBio" class="field-input" rows="3" maxlength="150" placeholder="Bio">${escapeHtml(me.bio || '')}</textarea>
+      <label class="edit-field-label">Gaming Role</label>
+      <input id="editProfileRole" type="text" class="field-input" value="${escapeHtml(me.role || '')}" placeholder="Gaming role" />
+      <div id="editProfileError" class="error-alert hidden-view" role="alert"></div>
+      <button type="submit" class="btn-primary">Save Changes</button>
+    </form>
+  `);
+}
+
+function clearEditProfileErr() {
+  const err = document.getElementById('editProfileError');
+  const inp = document.getElementById('editProfileName');
+  if (err) { err.textContent = ''; err.classList.add('hidden-view'); }
+  if (inp) inp.classList.remove('input-error');
+}
+
+function saveProfileEdits(event) {
+  event.preventDefault();
+  clearEditProfileErr();
+  const me = currentUser();
+  const inp = document.getElementById('editProfileName');
+  const newName = (inp ? inp.value : '').trim().replace(/\s+/g, ' ');
+  if (!newName) {
+    const err = document.getElementById('editProfileError');
+    if (err) { err.textContent = 'Display name cannot be empty.'; err.classList.remove('hidden-view'); }
+    if (inp) inp.classList.add('input-error');
+    return;
+  }
+  if (isDuplicateName(newName, me.id)) {
+    const err = document.getElementById('editProfileError');
+    if (err) { err.textContent = `Name "${newName}" is already used by another account.`; err.classList.remove('hidden-view'); }
+    if (inp) inp.classList.add('input-error');
+    return;
+  }
+
+  const newHandle = '@' + ((document.getElementById('editProfileHandle').value || me.handle.replace(/^@/, '')).trim().replace(/^@/, '').replace(/\s+/g, '_'));
+  if (!/^@[a-zA-Z0-9._]{2,30}$/.test(newHandle)) {
+    const err = document.getElementById('editProfileError');
+    if (err) { err.textContent = 'Username must be 2–30 characters using letters, numbers, dots, or underscores.'; err.classList.remove('hidden-view'); }
+    return;
+  }
+  if (isDuplicateHandle(newHandle, me.id)) {
+    const err = document.getElementById('editProfileError');
+    if (err) { err.textContent = 'That username is already taken.'; err.classList.remove('hidden-view'); }
+    return;
+  }
+
+  me.name = newName;
+  me.handle = newHandle;
+  me.bio = (document.getElementById('editProfileBio').value || '').trim();
+  me.role = (document.getElementById('editProfileRole').value || '').trim();
+  saveState();
+  closeModal();
+  renderApp();
+  showToast('Profile updated');
+}
+
+function openRenameGuildModal() {
+  const guild = getUserGuild(state.currentUserId);
+  if (guild.ownerId !== state.currentUserId) return;
+  openModal(`
+    <div class="modal-head">
+      <strong style="font-size:14.5px;">Rename Free Fire Guild</strong>
+      <button type="button" onclick="closeModal()" style="font-size:18px;">✕</button>
+    </div>
+    <form class="form-stack" onsubmit="saveGuildName(event)">
+      <input id="guildNameInp" type="text" class="field-input" maxlength="32" value="${escapeHtml(guild.guildName)}" required />
+      <button type="submit" class="btn-primary">Update Guild Name</button>
+    </form>
+  `);
+}
+
+function saveGuildName(event) {
+  event.preventDefault();
+  const guild = getUserGuild(state.currentUserId);
+  if (guild.ownerId !== state.currentUserId) return;
+  const name = (document.getElementById('guildNameInp').value || '').trim();
+  if (!name) return;
+  guild.guildName = name;
+  currentUser().ffGuildName = name;
+  saveState();
+  closeModal();
+  renderApp();
+  showToast('Guild name updated');
+}
+
+function openAddGuildMemberModal() {
+  const guild = getUserGuild(state.currentUserId);
+  if (guild.memberIds.length >= 20) {
+    showToast('Guild is full (20/20 max)');
+    return;
+  }
+  const candidates = Object.values(state.users).filter((u) => !guild.memberIds.includes(u.id));
+  const optionsHtml = candidates.length
+    ? candidates.map((u) => `<option value="${u.id}">${escapeHtml(u.name)} (${escapeHtml(u.handle)} • UID ${escapeHtml(u.ffUid)})</option>`).join('')
+    : `<option value="">All app users already in guild</option>`;
+
+  openModal(`
+    <div class="modal-head">
+      <strong style="font-size:14.5px;">Add Guild Member (${guild.memberIds.length}/20)</strong>
+      <button type="button" onclick="closeModal()" style="font-size:18px;">✕</button>
+    </div>
+    <form class="form-stack" onsubmit="addGuildMember(event)">
+      <select id="guildCandidateSelect" class="field-input">${optionsHtml}</select>
+      <button type="submit" class="btn-primary">Add to Guild</button>
+    </form>
+  `);
+}
+
+function addGuildMember(event) {
+  event.preventDefault();
+  const guild = getUserGuild(state.currentUserId);
+  if (guild.memberIds.length >= 20) {
+    showToast('Maximum 20 players allowed in Guild');
+    return;
+  }
+  const selId = (document.getElementById('guildCandidateSelect').value || '').trim();
+  if (!selId || !state.users[selId] || guild.memberIds.includes(selId)) return;
+  guild.memberIds.push(selId);
+  saveState();
+  closeModal();
+  renderApp();
+  showToast(`${state.users[selId].name} added to Guild`);
+}
+
+function autoFillCore5Guild() {
+  const guild = getUserGuild(state.currentUserId);
+  for (const uid of Object.keys(state.users)) {
+    if (guild.memberIds.length >= 5) break;
+    if (!guild.memberIds.includes(uid)) {
+      guild.memberIds.push(uid);
+    }
+  }
+  saveState();
+  renderApp();
+  showToast('Core 5 roster filled');
+}
+
+function removeGuildMember(targetUserId) {
+  const guild = getUserGuild(state.currentUserId);
+  if (guild.ownerId !== state.currentUserId) {
+    showToast('Only the guild owner can remove players');
+    return;
+  }
+  if (targetUserId === state.currentUserId) return;
+  guild.memberIds = guild.memberIds.filter((id) => id !== targetUserId);
+  saveState();
+  renderApp();
+  showToast('Player removed from guild');
+}
+
+function openCreateTournamentSlotModal() {
+  openModal(`
+    <div class="modal-head">
+      <strong style="font-size:14.5px;">Create FREE Tournament Slot</strong>
+      <button type="button" onclick="closeModal()" style="font-size:18px;">✕</button>
+    </div>
+    <form class="form-stack" onsubmit="createTournamentSlot(event)">
+      <input id="tourneyTitleInp" type="text" class="field-input" placeholder="Tournament Name (e.g., vXm FREE Squad Scrims)" required />
+      <input id="tourneyMapInp" type="text" class="field-input" placeholder="Map (Bermuda, Purgatory, Alpine)" value="Bermuda" required />
+      <input id="tourneyTimeInp" type="text" class="field-input" placeholder="Schedule (e.g., Tomorrow • 8:30 PM IST)" value="Tonight • 9:00 PM IST" required />
+      <input id="tourneySlotsInp" type="number" min="2" max="48" class="field-input" value="12" required />
+      <button type="submit" class="btn-primary">Publish FREE Slot</button>
+    </form>
+  `);
+}
+
+function createTournamentSlot(event) {
+  event.preventDefault();
+  const title = (document.getElementById('tourneyTitleInp').value || '').trim();
+  const map = (document.getElementById('tourneyMapInp').value || 'Bermuda').trim();
+  const time = (document.getElementById('tourneyTimeInp').value || 'Tonight').trim();
+  const totalSlots = Math.max(2, Math.min(48, Number(document.getElementById('tourneySlotsInp').value) || 12));
+  if (!title) return;
+
+  state.tournaments.unshift({
+    id: 't_' + Date.now(),
+    title,
+    hostId: state.currentUserId,
+    map,
+    time,
+    entryFee: 'FREE',
+    totalSlots,
+    roomId: 'VXM-' + String(Math.floor(10000 + Math.random() * 89999)),
+    roomPass: String(Math.floor(1000 + Math.random() * 8999)),
+    registeredSlots: []
+  });
+  saveState();
+  closeModal();
+  renderApp();
+  showToast('FREE tournament slot created!');
+}
+
+function openTournamentRegistrationModal(tournamentId) {
+  const t = state.tournaments.find((item) => item.id === tournamentId) || state.tournaments[0];
+  if (!t) return;
+  const me = currentUser();
+  const guild = getUserGuild(me.id);
+  const core5Players = guild.memberIds.slice(0, 5).map((uid) => state.users[uid]).filter(Boolean);
+  const existingSlot = (t.registeredSlots || []).find((s) => s.registeredByUserId === me.id);
+
+  const confirmedHtml = existingSlot
+    ? `
+      <div class="registered-slot-box" style="margin-top:0; margin-bottom:12px;">
+        <div style="font-weight:800; font-size:13px;">Slot #${existingSlot.slotNumber} Confirmed (${escapeHtml(t.entryFee)})</div>
+        <div style="font-size:12px; margin-top:4px;">Guild: <strong>${escapeHtml(existingSlot.guildName)}</strong></div>
+        <div style="font-size:12px;">Room ID: <strong>${escapeHtml(t.roomId)}</strong> &bull; Password: <strong>${escapeHtml(t.roomPass)}</strong></div>
+      </div>
+    `
+    : '';
+
+  openModal(`
+    <div class="modal-head">
+      <strong style="font-size:14.5px;">${escapeHtml(t.title)}</strong>
+      <button type="button" onclick="closeModal()" style="font-size:18px;">✕</button>
+    </div>
+
+    <div style="font-size:12px; color:var(--text-secondary); margin-bottom:10px;">
+      Entry: <strong>${escapeHtml(t.entryFee)}</strong> &bull; Map: <strong>${escapeHtml(t.map)}</strong> &bull; Time: <strong>${escapeHtml(t.time)}</strong> &bull; Slots: <strong>${(t.registeredSlots || []).length}/${t.totalSlots}</strong>
+    </div>
+
+    ${confirmedHtml}
+
+    <form class="form-stack" onsubmit="submitTournamentSlotRegistration(event, '${t.id}')">
+      <input id="regSlotGuildName" type="text" class="field-input" value="${escapeHtml(guild.guildName)}" placeholder="Guild / Squad Name" required />
+      <input id="regSlotPhone" type="text" class="field-input" value="${escapeHtml(me.phone)}" placeholder="+91 Mobile Number" required />
+      <div style="font-size:11.5px; color:var(--text-muted);">
+        Auto-filled Core 5 Roster: ${core5Players.map((p) => `${escapeHtml(p.name)} (${escapeHtml(p.ffUid)})`).join(', ')}
+      </div>
+      <div id="regSlotError" class="error-alert hidden-view" role="alert"></div>
+      <button type="submit" class="btn-primary">${existingSlot ? 'Update Slot Registration' : 'Confirm FREE Slot'}</button>
+    </form>
+  `);
+}
+
+function submitTournamentSlotRegistration(event, tournamentId) {
+  event.preventDefault();
+  const t = state.tournaments.find((item) => item.id === tournamentId);
+  if (!t) return;
+  const me = currentUser();
+  const guild = getUserGuild(me.id);
+  const guildName = (document.getElementById('regSlotGuildName').value || guild.guildName).trim();
+  const phone = (document.getElementById('regSlotPhone').value || me.phone).trim();
+  const errBox = document.getElementById('regSlotError');
+
+  if (!t.registeredSlots) t.registeredSlots = [];
+  const existingIdx = t.registeredSlots.findIndex((s) => s.registeredByUserId === me.id);
+
+  if (existingIdx < 0 && t.registeredSlots.length >= t.totalSlots) {
+    if (errBox) {
+      errBox.textContent = 'All slots for this tournament are currently full.';
+      errBox.classList.remove('hidden-view');
+    }
+    return;
+  }
+
+  const core5Players = guild.memberIds.slice(0, 5).map((uid) => {
+    const u = state.users[uid];
+    return { userId: uid, name: u ? u.name : 'Player', ffUid: u ? u.ffUid : '000000' };
+  });
+
+  const slotRecord = {
+    slotNumber: existingIdx >= 0 ? t.registeredSlots[existingIdx].slotNumber : t.registeredSlots.length + 1,
+    registeredByUserId: me.id,
+    guildName,
+    phone,
+    players: core5Players
+  };
+
+  if (existingIdx >= 0) {
+    t.registeredSlots[existingIdx] = slotRecord;
+  } else {
+    t.registeredSlots.push(slotRecord);
+  }
+
+  saveState();
+  closeModal();
+  renderApp();
+  showToast(`Slot #${slotRecord.slotNumber} registered!`);
+}
+
+/* =====================================================================
+14. PROFILE MENU SHEET, AVATAR PHOTO & SHARE
+===================================================================== */
+function openProfileMenu() {
+  openModal(`
+    <div class="menu-sheet-head"><strong>More</strong><button type="button" onclick="closeModal()" aria-label="Close">✕</button></div>
+    <div class="profile-menu-list">
+      <button type="button" onclick="closeModal(); openLinkFreeFireModal()">🔥 <span>Link / Edit Free Fire UID</span></button>
+      <button type="button" onclick="closeModal(); openEditProfileModal()">✎ <span>Edit profile</span></button>
+      <button type="button" onclick="closeModal(); openCreatePostModal()">＋ <span>Create post</span></button>
+      <button type="button" onclick="closeModal(); openGoLiveModal()">◉ <span>Go Live preview</span></button>
+      <button type="button" onclick="closeModal(); switchTab('shorts')">▣ <span>Your reels</span></button>
+      <button type="button" onclick="closeModal(); openNotificationsModal()">♡ <span>Notifications</span></button>
+      <button type="button" class="menu-logout" onclick="closeModal(); logoutToLogin()">⇥ <span>Log out / Switch account</span></button>
+    </div>
+  `);
+}
+
+function previewProfileAvatar(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  if (!file.type.startsWith('image/')) { showToast('Choose an image file'); return; }
+  if (file.size > 4 * 1024 * 1024) { showToast('Please choose an image under 4 MB'); return; }
+  const reader = new FileReader();
+  reader.onload = () => {
+    currentUser().avatarUrl = reader.result;
+    saveState();
+    showToast('Profile photo updated');
+  };
+  reader.readAsDataURL(file);
+}
+
+function openShareProfile() {
+  const me = currentUser();
+  const shareText = `${me.name} (${me.handle}) • Free Fire UID: ${me.ffUid} — vXm Booyah`;
+  if (navigator.share) {
+    navigator.share({ title: 'vXm Booyah profile', text: shareText }).catch(() => {});
+  } else if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(shareText).then(() => showToast('Profile & FF UID copied')).catch(() => showToast(shareText));
+  } else {
+    showToast(shareText);
+  }
+}
+
+/* =====================================================================
+15. BOOT INITIALIZATION
+===================================================================== */
+function initBooyahApp() {
+  syncShellVisibility();
+  renderDemoPills();
+  if (state.isLoggedIn) {
+    renderApp();
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initBooyahApp);
+} else {
+  initBooyahApp();
+}
+</script>
+</body>
+</html>
